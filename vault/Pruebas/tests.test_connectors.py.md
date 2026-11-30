@@ -3,20 +3,20 @@ tipo: "prueba"
 capa: "Pruebas"
 ruta: "tests/test_connectors.py"
 lenguaje: "python"
-lineas: 265
+lineas: 303
 aliases: ["tests/test_connectors.py"]
 tags: ["capa/pruebas", "tipo/prueba"]
 ---
 
 # tests/test_connectors.py
 
-> Prueba · capa [[Capa Pruebas]] · 265 líneas · `tests/test_connectors.py`
+> Prueba · capa [[Capa Pruebas]] · 303 líneas · `tests/test_connectors.py`
 
 ## Qué prueba
 
 🧩 Conectores (Composio): una puerta a las apps de cada persona.
 
-**15** funciones `test_…`.
+**17** funciones `test_…`.
 
 ## Cubre
 

@@ -18,7 +18,7 @@ Lo calcula `scripts/build_vault.py` leyendo el código (sin IA). Sirve para enco
 | Qué | Cuántos |
 |---|---|
 | Archivos de código (Python, JS, HTML) | 269 |
-| Líneas de código | 155.486 |
+| Líneas de código | 155.572 |
 | Archivos de datos del catálogo | 30 |
 | Archivos de prueba | 285 |
 | Documentos | 34 |

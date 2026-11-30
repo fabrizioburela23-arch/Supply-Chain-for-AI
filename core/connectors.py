@@ -114,21 +114,101 @@ def _params_summary(schema):
     return ', '.join(out)
 
 
-def search_tools(query, app=None, limit=6, http=None):
-    params = {'query': str(query or '')[:200], 'limit': max(1, min(10, int(limit or 6))), 'toolkit_versions': 'latest'}
-    if app and _APP_RX.match(str(app).lower()):
-        params['toolkit_slug'] = str(app).lower()
-    data = _req('GET', '/tools', params=params, http=http)
+# español → palabras de la API (la búsqueda de Composio es en inglés; «lee mis correos» no encontraba nada, 2026-11-30)
+_ES_EN = (('correos', 'emails'), ('correo', 'email'), ('mails', 'emails'), ('leer', 'fetch'), ('lee', 'fetch'),
+          ('ver', 'list'), ('últimos', 'latest'), ('ultimos', 'latest'), ('buscar', 'search'), ('busca', 'search'),
+          ('enviar', 'send'), ('envía', 'send'), ('envia', 'send'), ('mandar', 'send'), ('manda', 'send'),
+          ('borrador', 'draft'), ('responder', 'reply'), ('agenda', 'calendar events'), ('calendario', 'calendar'),
+          ('evento', 'event'), ('eventos', 'events'), ('reunión', 'meeting'), ('reunion', 'meeting'), ('crear', 'create'),
+          ('hoja', 'spreadsheet'), ('hojas', 'spreadsheet'), ('fila', 'row'), ('filas', 'rows'), ('archivo', 'file'),
+          ('archivos', 'files'), ('carpeta', 'folder'), ('mensaje', 'message'), ('mensajes', 'messages'),
+          ('canal', 'channel'), ('contacto', 'contact'), ('contactos', 'contacts'), ('página', 'page'), ('pagina', 'page'))
+# acciones conocidas (verificadas en Composio) para que lo más común funcione aunque la búsqueda falle
+KNOWN = {
+    'gmail': [('GMAIL_FETCH_EMAILS', 'List/read the latest emails (query = Gmail search like "is:unread", max_results)',
+               'query?:string, max_results?:integer, label_ids?:array'),
+              ('GMAIL_FETCH_MESSAGE_BY_MESSAGE_ID', 'Read ONE email in full by its message_id', 'message_id:string'),
+              ('GMAIL_SEARCH_PEOPLE', 'Find a contact by name or email', 'query:string'),
+              ('GMAIL_CREATE_EMAIL_DRAFT', 'Create a draft email (not sent)', 'recipient_email?:string, subject?:string, body?:string'),
+              ('GMAIL_SEND_EMAIL', 'Send an email', 'recipient_email:string, subject:string, body:string, is_html?:boolean')],
+}
+
+
+def to_english(q):
+    t = ' ' + str(q or '').lower() + ' '
+    for es, en in _ES_EN:
+        t = re.sub(r'(?<=\W)' + re.escape(es) + r'(?=\W)', en, t)
+    return re.sub(r'\s+', ' ', t).strip()
+
+
+def _item(it):
+    slug = str(it.get('slug') or '')
+    if not _SLUG_RX.match(slug):
+        return None
+    return {'tool': slug, 'app': ((it.get('toolkit') or {}).get('slug') or '').lower(),
+            'what': _clip(it.get('human_description') or it.get('description') or it.get('name') or '', 220),
+            'params': _params_summary(it.get('input_parameters')),
+            'changes_something': is_write(slug, it.get('description'))}
+
+
+def _score(t, words):
+    hay = (t['tool'] + ' ' + t['what']).lower()
+    return sum(1 for w in words if len(w) > 2 and w in hay)
+
+
+def search_tools(query, app=None, limit=6, http=None, apps=None):
+    """Acciones para la tarea. 1) búsqueda de Composio con la consulta en inglés; 2) si no hay nada, la lista de la
+    app (o de las apps conectadas) ordenada aquí por palabras; 3) siempre suma las acciones conocidas que calzan."""
+    if not enabled():
+        raise ConnectorError('Composio no está configurado (falta COMPOSIO_API_KEY)', 'not_configured', 503)
+    lim = max(1, min(10, int(limit or 6)))
+    q = to_english(query)
+    app = str(app).lower() if app and _APP_RX.match(str(app).lower()) else None
+    params = {'query': q[:200], 'limit': lim, 'toolkit_versions': 'latest'}
+    if app:
+        params['toolkit_slug'] = app
     out = []
-    for it in (data.get('items') or [])[:params['limit']]:
-        slug = str(it.get('slug') or '')
-        if not _SLUG_RX.match(slug):
-            continue
-        out.append({'tool': slug, 'app': ((it.get('toolkit') or {}).get('slug') or ''),
-                    'what': _clip(it.get('human_description') or it.get('description') or it.get('name') or '', 220),
-                    'params': _params_summary(it.get('input_parameters')),
-                    'changes_something': is_write(slug, it.get('description'))})
-    return out
+    try:
+        data = _req('GET', '/tools', params=params, http=http)
+        out = [x for x in (_item(it) for it in (data.get('items') or [])) if x][:lim]
+    except ConnectorError:
+        out = []
+    words = re.findall(r'[a-z]+', q)
+    targets = [app] if app else [a for a in (apps or []) if _APP_RX.match(a)][:3]
+    if not out:
+        for a in targets:
+            try:
+                data = _req('GET', '/tools', params={'toolkit_slug': a, 'limit': 100, 'toolkit_versions': 'latest'}, http=http)
+            except ConnectorError:
+                continue
+            cands = [x for x in (_item(it) for it in (data.get('items') or [])) if x]
+            cands.sort(key=lambda t: -_score(t, words))
+            out += [t for t in cands if _score(t, words) > 0][:lim]
+    seen = {t['tool'] for t in out}
+    for a in (targets or list(KNOWN)):
+        for slug, what, prm in KNOWN.get(a, []):
+            t = {'tool': slug, 'app': a, 'what': what, 'params': prm, 'changes_something': is_write(slug)}
+            if slug not in seen and (_score(t, words) > 0 or not out):
+                out.append(t)
+                seen.add(slug)
+    out.sort(key=lambda t: -_score(t, words))
+    return out[:lim]
+
+
+# lo que vuelve de una app puede ser enorme (correos en base64): se deja lo legible y se recorta
+_HEAVY = {'payload', 'parts', 'raw', 'attachmentList', 'attachments', 'headers', 'labelIds', 'historyId', 'sizeEstimate'}
+
+
+def compact(v, depth=0):
+    if depth > 6:
+        return None
+    if isinstance(v, dict):
+        return {k: compact(x, depth + 1) for k, x in v.items() if k not in _HEAVY}
+    if isinstance(v, list):
+        return [compact(x, depth + 1) for x in v[:25]]
+    if isinstance(v, str):
+        return v if len(v) <= 700 else v[:700] + '…'
+    return v
 
 
 def connections(uid, http=None):
@@ -180,9 +260,13 @@ def connect_link(uid, app, callback_url=None, http=None):
 def execute(uid, slug, arguments, http=None):
     if not uid or not _SLUG_RX.match(str(slug or '')):
         raise ConnectorError('acción inválida', 'bad_request', 400)
-    data = _req('POST', f'/tools/execute/{slug}', body={'user_id': uid, 'arguments': arguments or {}}, http=http)
+    args = dict(arguments or {})
+    if slug == 'GMAIL_FETCH_EMAILS':          # por defecto, pocos correos y sin el cuerpo en base64
+        args.setdefault('max_results', 5)
+        args.setdefault('include_payload', False)
+    data = _req('POST', f'/tools/execute/{slug}', body={'user_id': uid, 'arguments': args}, http=http)
     ok = bool(data.get('successful'))
-    return {'ok': ok, 'data': _clip(data.get('data'), MAX_RESULT_CHARS) if ok else None,
+    return {'ok': ok, 'data': _clip(compact(data.get('data')), MAX_RESULT_CHARS) if ok else None,
             'error': None if ok else _clip(data.get('error') or 'falló', 300)}
 
 

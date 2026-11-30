@@ -263,3 +263,41 @@ def test_report_endpoint_creates_pending_only():
     assert r.status_code == 200 and r.get_json()['pending'][0]['tool'] == C.REPORT_TOOL
     assert c.post('/api/connectors/report', json={'env': _env_nvda(), 'to': 'malo'},
                   headers={'X-Khipu-Owner': KEY_A}).status_code == 400
+
+
+# ── búsqueda que sí encuentra «lee mis últimos correos» (2026-11-30) ─────────
+class EmptySearchHTTP(FakeHTTP):
+    """Composio no encuentra nada con la consulta (como en producción) pero sí lista las acciones de la app."""
+    def request(self, method, url, params=None, json=None, timeout=None, headers=None):
+        path = url.split('/api/v3.1')[-1]
+        if path == '/tools' and params and params.get('query'):
+            self.calls.append((method, path, params, json, headers))
+            return _Resp(200, {'items': []})
+        if path == '/tools':
+            self.calls.append((method, path, params, json, headers))
+            return _Resp(200, {'items': [
+                {'slug': 'GMAIL_LIST_LABELS', 'description': 'List labels', 'toolkit': {'slug': 'gmail'}},
+                {'slug': 'GMAIL_FETCH_EMAILS', 'description': 'Lists Gmail messages (emails)', 'toolkit': {'slug': 'gmail'}}]})
+        if path.startswith('/tools/execute/'):
+            self.calls.append((method, path, params, json, headers))
+            return _Resp(200, {'successful': True, 'data': {'messages': [
+                {'subject': 'Hola', 'sender': 'a@b.co', 'payload': {'parts': ['x' * 9000]}, 'messageText': 'y' * 2000}]}})
+        return super().request(method, url, params, json, timeout, headers)
+
+
+def test_spanish_query_finds_gmail_read_action():
+    assert C.to_english('lee mis últimos 3 correos') == 'fetch mis latest 3 emails'
+    h = EmptySearchHTTP()
+    tools = C.search_tools('lee mis últimos 3 correos', apps=['gmail'], http=h)
+    assert tools[0]['tool'] == 'GMAIL_FETCH_EMAILS' and not tools[0]['changes_something']
+    assert h.calls[0][2]['query'] == 'fetch mis latest 3 emails'
+    # aun si Composio no responde nada, las acciones conocidas de Gmail aparecen
+    assert any(t['tool'] == 'GMAIL_FETCH_EMAILS' for t in C.search_tools('correos', 'gmail', http=EmptySearchHTTP()))
+
+
+def test_gmail_results_are_compact_and_small():
+    h = EmptySearchHTTP()
+    r = C.execute(C.user_id(KEY_A), 'GMAIL_FETCH_EMAILS', {}, http=h)
+    assert r['ok'] and 'Hola' in r['data'] and 'xxxx' not in r['data'] and len(r['data']) < 1500
+    sent = [c for c in h.calls if c[1].startswith('/tools/execute/')][0][3]['arguments']
+    assert sent['max_results'] == 5 and sent['include_payload'] is False
