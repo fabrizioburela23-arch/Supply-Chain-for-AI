@@ -301,3 +301,26 @@ def test_gmail_results_are_compact_and_small():
     assert r['ok'] and 'Hola' in r['data'] and 'xxxx' not in r['data'] and len(r['data']) < 1500
     sent = [c for c in h.calls if c[1].startswith('/tools/execute/')][0][3]['arguments']
     assert sent['max_results'] == 5 and sent['include_payload'] is False
+
+
+def test_apps_search_reads_right_away_when_obvious(monkeypatch):
+    from core import khipu_chat as kc
+    calls = []
+    monkeypatch.setattr(C, 'connections', lambda uid, http=None: {'gmail': 'ACTIVE'})
+    monkeypatch.setattr(C, 'execute', lambda uid, slug, args, http=None: calls.append((slug, args)) or {'ok': True, 'data': '{"messages":[{"subject":"Hola"}]}', 'error': None})
+    monkeypatch.setattr(C, 'search_tools', lambda q, app=None, http=None, apps=None, limit=6: [
+        {'tool': 'GMAIL_FETCH_EMAILS', 'app': 'gmail', 'what': 'list emails', 'params': '', 'changes_something': False}])
+    r = kc.x_apps_search('fetch my latest 3 emails', apps_user=C.user_id(KEY_A))
+    assert calls == [('GMAIL_FETCH_EMAILS', {'max_results': 3, 'label_ids': ['INBOX']})]
+    assert 'Hola' in r['result']['data'] and r['result']['untrusted_external_content']
+    # una acción que ESCRIBE nunca se ejecuta sola
+    calls.clear()
+    monkeypatch.setattr(C, 'search_tools', lambda q, app=None, http=None, apps=None, limit=6: [
+        {'tool': 'GMAIL_SEND_EMAIL', 'app': 'gmail', 'what': 'send', 'params': '', 'changes_something': True}])
+    assert 'result' not in kc.x_apps_search('send an email', apps_user=C.user_id(KEY_A)) and calls == []
+
+
+def test_app_questions_never_use_the_small_model():
+    from core import model_router as mr
+    assert mr.choose({'route': 'needs_tools', 'confidence': 0.9}, 'lee mis últimos 3 correos')['lane'] == 'mid'
+    assert mr.choose(None, 'precio de nvidia')['lane'] == 'small'

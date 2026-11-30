@@ -77,10 +77,17 @@ def from_rules(message, context=None):
     return 'mid'
 
 
+# usar las apps de la persona (correo, agenda…) son varios pasos: nunca el modelo pequeño (2026-11-30)
+_APPS_RX = re.compile(r'correo|e-?mail|gmail|outlook|whatsapp|agenda|calendar|calendario|slack|notion|drive|hoja de c[aá]lculo|'
+                      r'sheet|m[aá]ndame|env[ií]a(le|me)?\b|inbox|bandeja', re.I)
+
+
 def choose(plan, message, context=None):
     lane, by = from_jev(plan), 'jev'
     if lane is None:
         lane, by = from_rules(message, context), 'reglas'
+    if lane in ('local', 'small') and _APPS_RX.search(str(message or '')):
+        lane = 'mid'
     md = models()
     out = {'lane': lane, 'by': by, 'step_model': md['small'] if lane == 'small' else None,
            'final_model': md['frontier'] if lane == 'frontier' else None}

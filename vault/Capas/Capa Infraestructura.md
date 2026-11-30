@@ -9,7 +9,7 @@ tags: ["capa/infraestructura", "tipo/capa"]
 
 > La base: server.py, IA en cascada y su gasto, PIN, HTTP saneado, reloj del servidor, service worker, sincronización.
 
-**54 archivos · 28.972 líneas.** Volver al [[00 Mapa de Khipus]].
+**54 archivos · 28.983 líneas.** Volver al [[00 Mapa de Khipus]].
 
 Variables de entorno: [[Índice de variables de entorno]].
 
@@ -32,7 +32,7 @@ Variables de entorno: [[Índice de variables de entorno]].
 - [[core.instruments.py]] — 615 líneas · EMPRESA ≠ INSTRUMENTO (docs/BRECHAS_V2.md L3-13; ARQUITECTURA_V2 §3.2, §17.3, §20.1 #3).
 - [[core.countries.py]] — 451 líneas · UNA tabla de países: ISO-2 ↔ clave del catálogo ↔ nombre ES/EN ↔ región (lote 2026-10-14).
 - [[core.ledger_guard.py]] — 451 líneas · GUARDIA DE PROYECCIONES «sin decisión no hay cambio» (docs/INFRA_OPERATIVA.md §2.1; paso 22).
-- [[core.connectors.py]] — 425 líneas · 🧩 CONECTORES: Khipus usa tus apps (Gmail, Sheets, Slack, Notion, Calendar…) por UNA sola puerta, Composio (2026-11-26, pedido de Fabrizio: «algo que …
+- [[core.connectors.py]] — 429 líneas · 🧩 CONECTORES: Khipus usa tus apps (Gmail, Sheets, Slack, Notion, Calendar…) por UNA sola puerta, Composio (2026-11-26, pedido de Fabrizio: «algo que …
 - [[core.governance_api.py]] — 381 líneas · /api/governance/\* (docs/INFRA_OPERATIVA.md §5.1; paso 9). Nunca bajo /v1/\*.
 - [[core.ledger_ddl.py]] — 374 líneas · DDL idempotente de los registros que SOLO crecen (docs/INFRA_OPERATIVA.md §2.1, §4.3).
 - [[core.ledger_api.py]] — 359 líneas · lectura del libro de decisiones: /api/ledger/\* (docs/INFRA_OPERATIVA.md §2.9; paso 6).
@@ -61,7 +61,7 @@ Variables de entorno: [[Índice de variables de entorno]].
 - [[core.prices_api.py]] — 125 líneas · /api/prices/\* y /api/instruments/\* (BRECHAS bloque 2: la memoria de los números). Nunca /v1/\*.
 - [[core.scheduler.py]] — 116 líneas · tareas periódicas del SERVIDOR (misión de reparación 2026-10-04, R5).
 - [[scripts.fetch_ledger_anchor.py]] — 98 líneas · baja el ANCLA DIARIA pública del libro de decisiones y la guarda fuera de la base (docs/INFRA_OPERATIVA.md §2.8, paso 7, decisión D7). La corre el …
-- [[core.model_router.py]] — 89 líneas · ROUTER DE MODELOS del chat (2026-11-07, pedido de Fabrizio: «request → router → modelo pequeño / mediano / frontera, y que ese router sea Jev»).
+- [[core.model_router.py]] — 96 líneas · ROUTER DE MODELOS del chat (2026-11-07, pedido de Fabrizio: «request → router → modelo pequeño / mediano / frontera, y que ese router sea Jev»).
 - [[core.config.py]] — 82 líneas · variables de entorno compartidas entre server y ontology.
 - [[core.logjson.py]] — 81 líneas · O2 (misión de reparación 2026-10-04): logs estructurados.
 - [[scripts.build_impl_goldens.py]] — 75 líneas · salidas DORADAS de las implementaciones retenidas (core/impls.py; INFRA §5.2, paso 24).

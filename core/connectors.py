@@ -134,6 +134,10 @@ KNOWN = {
 }
 
 
+# lecturas que apps_search ejecuta sola cuando son lo mejor para la pregunta (argumentos por defecto)
+AUTO_READ = {'GMAIL_FETCH_EMAILS': {'max_results': 5, 'label_ids': ['INBOX']}}
+
+
 def to_english(q):
     t = ' ' + str(q or '').lower() + ' '
     for es, en in _ES_EN:

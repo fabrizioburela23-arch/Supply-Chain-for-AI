@@ -18,7 +18,7 @@ Lo calcula `scripts/build_vault.py` leyendo el código (sin IA). Sirve para enco
 | Qué | Cuántos |
 |---|---|
 | Archivos de código (Python, JS, HTML) | 269 |
-| Líneas de código | 155.572 |
+| Líneas de código | 155.598 |
 | Archivos de datos del catálogo | 30 |
 | Archivos de prueba | 285 |
 | Documentos | 34 |
@@ -29,12 +29,12 @@ Lo calcula `scripts/build_vault.py` leyendo el código (sin IA). Sirve para enco
 | Sesiones de trabajo | 113 |
 | Aristas `calls_endpoint` | 804 |
 | Aristas `defines_endpoint` | 314 |
-| Aristas `imports` | 2.496 |
+| Aristas `imports` | 2.497 |
 | Aristas `loads_script` | 100 |
 | Aristas `mentions_in_session` | 637 |
 | Aristas `reads_env` | 242 |
 | Aristas `references_file` | 72 |
-| Aristas `tested_by` | 1.955 |
+| Aristas `tested_by` | 1.956 |
 | Aristas `uses_global` | 487 |
 
 ## Nodos "dios" (más conectados)

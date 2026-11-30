@@ -3,20 +3,20 @@ tipo: "prueba"
 capa: "Pruebas"
 ruta: "tests/test_connectors.py"
 lenguaje: "python"
-lineas: 303
+lineas: 326
 aliases: ["tests/test_connectors.py"]
 tags: ["capa/pruebas", "tipo/prueba"]
 ---
 
 # tests/test_connectors.py
 
-> Prueba · capa [[Capa Pruebas]] · 303 líneas · `tests/test_connectors.py`
+> Prueba · capa [[Capa Pruebas]] · 326 líneas · `tests/test_connectors.py`
 
 ## Qué prueba
 
 🧩 Conectores (Composio): una puerta a las apps de cada persona.
 
-**17** funciones `test_…`.
+**19** funciones `test_…`.
 
 ## Cubre
 
@@ -25,6 +25,7 @@ tags: ["capa/pruebas", "tipo/prueba"]
 - [[core.connectors_api.py]]
 - [[core.decisions.py]]
 - [[core.khipu_chat.py]]
+- [[core.model_router.py]]
 - [[core.report_pdf.py]]
 - [[engine.cockpit.js]]
 - [[engine.connectors.js]]
