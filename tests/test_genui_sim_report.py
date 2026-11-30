@@ -73,7 +73,7 @@ def test_informe_conectado():
     chat = open(os.path.join(ROOT, 'engine', 'khipu_chat.js'), encoding='utf-8').read()
     sw = open(os.path.join(ROOT, 'sw.js'), encoding='utf-8').read()
     app = open(os.path.join(ROOT, 'app.html'), encoding='utf-8').read()
-    assert 'W.KhipuReport = { open: open, html: html, button: button }' in js and "Informe PDF', 'PDF report'" in js
+    assert 'W.KhipuReport = { open: open, html: html, button: button, mail: mail }' in js and "Informe PDF', 'PDF report'" in js
     assert 'W.KhipuReport.button(el, d, gui, question)' in chat
     assert "'/engine/report.js'" in sw
     assert app.index('engine/khipu_chat.js') < app.index('engine/report.js')

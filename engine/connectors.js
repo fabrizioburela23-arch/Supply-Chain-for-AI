@@ -162,5 +162,29 @@
   else setTimeout(start, 4000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) poll(); });
 
-  W.KhipuConnectors = { open: open, poll: poll, _state: st, _confirm: confirmOne };
+  // ✉️ el MISMO informe, en PDF adjunto, por TU Gmail (core/report_pdf.py + core/connectors.py, 2026-11-29). Queda
+  // pendiente y se confirma con PIN (engine/connectors.js); vacío = a tu propio correo.
+  function mailReport(d, question) {
+    var T = W.KhipuToast;
+    if (!T || !T.prompt) return;
+    var last = ''; try { last = localStorage.getItem('kh_report_to') || ''; } catch (e) {}
+    T.prompt({ title: L('Enviar el informe por correo', 'Email the report'),
+      body: L('Sale como PDF desde tu Gmail conectado. Déjalo vacío para mandártelo a ti.', 'It goes as a PDF from your connected Gmail. Leave it empty to send it to yourself.'),
+      label: L('Correo de destino', 'Recipient email'), placeholder: 'nombre@correo.com', value: last,
+      okText: L('Preparar envío', 'Prepare'), cancelText: L('Cancelar', 'Cancel') }).then(function (to) {
+      if (to == null) return;
+      to = String(to).trim();
+      try { if (to) localStorage.setItem('kh_report_to', to); } catch (e) {}
+      var k = ''; try { k = localStorage.getItem('kh_owner_key') || ''; } catch (e) {}
+      fetch((W.BASE || '') + '/api/connectors/report', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Khipu-Owner': k },
+        body: JSON.stringify({ env: d.ui || null, answer: d.answer || '', question: question || '', lang: L('es', 'en'), to: to }) })
+        .then(function (r) { return r.json(); }).then(function (j) {
+          if (j && j.ok && j.pending && j.pending[0] ) confirmOne(j.pending[0]);
+          else if (T.show) T.show({ kind: 'warn', title: L('No se pudo preparar el envío', 'Could not prepare the email'),
+            body: (j && j.error) || L('Conecta tu Gmail en 🧩 Conectores.', 'Connect your Gmail in 🧩 Connectors.') });
+        }).catch(function () {});
+    });
+  }
+
+  W.KhipuConnectors = { open: open, poll: poll, mailReport: mailReport, _state: st, _confirm: confirmOne };
 })();

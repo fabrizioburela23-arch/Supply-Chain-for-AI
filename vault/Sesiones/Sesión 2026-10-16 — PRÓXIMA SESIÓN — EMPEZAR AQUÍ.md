@@ -8,11 +8,11 @@ tags: ["capa/documentacion", "tipo/sesion"]
 
 # ▶ PRÓXIMA SESIÓN — EMPEZAR AQUÍ (2026-10-16)
 
-> Sesión de trabajo · `docs/ESTADO.md` línea 10 (227 líneas) · [[Índice de sesiones]]
+> Sesión de trabajo · `docs/ESTADO.md` línea 10 (235 líneas) · [[Índice de sesiones]]
 
 ## Resumen
 
-\*\*Para ahorrar tokens: lee SOLO esta sección.\*\* Todo lo de abajo es HISTORIAL (3.400+ líneas): no leerlo entero; buscar con grep el tema que toque (p. ej. `grep -n "LOTE L" docs/ESTADO.md`). \*\*2026-11-26 — 🧩 CONECTORES (Composio): Khipus usa las apps de cada persona por UNA puerta:\*\* - `core/connectors.py` (REST v3.1: /tools, /tools/execute/{slug}, /auth_configs, /connected_accounts(/link)); persona =
+\*\*Para ahorrar tokens: lee SOLO esta sección.\*\* Todo lo de abajo es HISTORIAL (3.400+ líneas): no leerlo entero; buscar con grep el tema que toque (p. ej. `grep -n "LOTE L" docs/ESTADO.md`). \*\*2026-11-29 — ✉️ INFORME EN PDF POR CORREO + plan de COMUNICADOS:\*\* - `core/report_pdf.py` (reportlab, nueva dependencia en requirements/constraints): el PDF del MISMO sobre kblocks/1.
 
 ## Archivos que menciona
 
@@ -25,6 +25,7 @@ tags: ["capa/documentacion", "tipo/sesion"]
 - [[core.portfolio_advisor.py]]
 - [[core.price_sim.py]]
 - [[core.quotes.py]]
+- [[core.report_pdf.py]]
 - [[core.risk_report.py]]
 - [[core.scheduler.py]]
 - [[core.sim_report.py]]
@@ -32,6 +33,7 @@ tags: ["capa/documentacion", "tipo/sesion"]
 - [[core.trading_agent.py]]
 - [[Doc CARTERAS_Y_AGENTES]]
 - [[Doc CHAT_UI_GENERATIVA]]
+- [[Doc COMUNICADOS]]
 - [[engine.a2ui.js]]
 - [[engine.brief.js]]
 - [[engine.connectors.js]]

@@ -3,14 +3,14 @@ tipo: "modulo"
 capa: "Interfaz (Khipus OS)"
 ruta: "engine/connectors.js"
 lenguaje: "javascript"
-lineas: 166
+lineas: 190
 aliases: ["engine/connectors.js"]
 tags: ["capa/interfaz", "tipo/modulo"]
 ---
 
 # engine/connectors.js
 
-> Módulo · capa [[Capa Interfaz (Khipus OS)]] · 166 líneas · `engine/connectors.js`
+> Módulo · capa [[Capa Interfaz (Khipus OS)]] · 190 líneas · `engine/connectors.js`
 
 ## Para qué sirve
 
@@ -32,6 +32,7 @@ Se carga en [[app.html]] en la posición **96 de 108** (línea 3250), después d
 
 - [[app.html]] — lo carga con `<script>` (posición 96)
 - [[engine.cockpit.js]] — usa `KhipuConnectors`
+- [[engine.report.js]] — usa `KhipuConnectors`
 
 ## Endpoints que llama
 
@@ -40,6 +41,7 @@ Se carga en [[app.html]] en la posición **96 de 108** (línea 3250), después d
 - `POST /api/connectors/confirm` → [[core.connectors_api.py]] ([[API connectors]])
 - `POST /api/connectors/discard` → [[core.connectors_api.py]] ([[API connectors]])
 - `POST /api/connectors/link` → [[core.connectors_api.py]] ([[API connectors]])
+- `POST /api/connectors/report` → [[core.connectors_api.py]] ([[API connectors]])
 
 ## Pruebas que lo cubren
 

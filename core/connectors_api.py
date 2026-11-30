@@ -6,6 +6,7 @@
   POST /api/connectors/confirm {id}   → ejecuta UNA acción pendiente que ESCRIBE (enviar correo, crear fila…) — PIN +
                                         decisión en el libro (policy.change 'connectors.execute'; sin libro → 503)
   POST /api/connectors/discard {id}   → la descarta
+  POST /api/connectors/report         → deja PENDIENTE «enviar este informe en PDF por mi Gmail» (botón del informe)
 La persona = huella de X-Khipu-Owner (cada quien sus apps). Lógica en core/connectors.py.
 """
 import logging
@@ -95,10 +96,35 @@ def confirm():
         log.warning('conectores: sin decisión (%s)', type(e).__name__)
         return jsonify({'error': 'no se pudo registrar la decisión; no se ejecutó', 'code': 'ledger_unavailable'}), 503
     try:
-        res = C.execute(uid, p['tool'], p['arguments'])
+        if p['tool'] == C.REPORT_TOOL:            # el informe en PDF, adjunto, por SU Gmail
+            res = C.send_report(uid, p)
+        else:
+            res = C.execute(uid, p['tool'], p['arguments'])
     except C.ConnectorError as e:
         return _err(e)
     return jsonify(dict(res, tool=p['tool'], app=p['app']))
+
+
+@connectors_bp.route('/report', methods=['POST'])
+@rate_limit(20, 600)
+def report():
+    """Botón «✉️ Enviar por correo» del informe: deja PENDIENTE el envío de ESA respuesta (la confirma la persona)."""
+    uid = _uid()
+    if not uid:
+        return jsonify({'error': 'falta la llave del navegador', 'code': 'need_owner'}), 400
+    if not C.enabled():
+        return jsonify({'error': 'Conectores apagados (falta COMPOSIO_API_KEY)', 'code': 'not_configured'}), 503
+    b = _body()
+    env = b.get('env') if isinstance(b.get('env'), dict) else None
+    rep = {'env': env, 'question': str(b.get('question') or '')[:300], 'lang': 'en' if b.get('lang') == 'en' else 'es',
+           'answer': str(b.get('answer') or '')[:8000]}
+    if not env and not rep['answer']:
+        return jsonify({'error': 'no hay informe que enviar', 'code': 'bad_request'}), 400
+    to = b.get('to')
+    if to and not C.valid_email(to):
+        return jsonify({'error': 'correo inválido', 'code': 'bad_request'}), 400
+    pid = C.propose_report(uid, rep, to=to)
+    return jsonify({'ok': True, 'pending': [x for x in C.pending(uid) if x['id'] == pid]})
 
 
 @connectors_bp.route('/discard', methods=['POST'])

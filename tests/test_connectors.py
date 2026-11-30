@@ -60,6 +60,7 @@ def _env(monkeypatch):
     monkeypatch.setenv('COMPOSIO_API_KEY', 'test-key')
     monkeypatch.setattr(C, '_PENDING', {})
     monkeypatch.setattr(C, '_AUTH_CFG', {})
+    monkeypatch.setattr(C, '_LAST', {})
 
 
 def test_write_detection_is_conservative():
@@ -192,3 +193,73 @@ def test_wired_in_ui():
     assert "id: 'apps'" in ck and 'KhipuConnectors.open' in ck
     js = open(os.path.join(ROOT, 'engine/connectors.js'), encoding='utf-8').read()
     assert "_tradeFetch" in js and '/api/connectors/confirm' in js
+
+
+# ── informe en PDF por correo (2026-11-29) ───────────────────────────────────
+class GmailHTTP(FakeHTTP):
+    def request(self, method, url, params=None, json=None, timeout=None, headers=None):
+        path = url.split('/api/v3.1')[-1]
+        if path == '/tools/execute/proxy':
+            self.calls.append((method, path, params, json, headers))
+            if json['endpoint'].endswith('/profile'):
+                return _Resp(200, {'status': 200, 'data': {'emailAddress': 'yo@gmail.com'}})
+            return _Resp(200, {'status': 200, 'data': {'id': 'msg_1'}})
+        if path == '/connected_accounts':
+            self.calls.append((method, path, params, json, headers))
+            return _Resp(200, {'items': [{'id': 'ca_gmail', 'toolkit': {'slug': 'gmail'}, 'status': 'ACTIVE'}]})
+        return super().request(method, url, params, json, timeout, headers)
+
+
+def _env_nvda():
+    import json as _j
+    blocks = _j.load(open(os.path.join(ROOT, 'tests', 'golden', 'genui_get_history__nvda.json'), encoding='utf-8'))['es']
+    return {'blocks': [{'type': 'text', 'data': {'md': '**Nvidia sube.** Resumen 🚀'}}] + blocks}
+
+
+def test_pdf_is_built_from_the_same_blocks():
+    from core.report_pdf import build_pdf
+    pdf = build_pdf(_env_nvda(), '¿Cómo va Nvidia? 🚀', 'es')
+    assert pdf.startswith(b'%PDF-') and len(pdf) > 1500
+    assert build_pdf(None, 'x', 'en', answer='Only text').startswith(b'%PDF-')
+
+
+def test_report_goes_as_pdf_attachment_to_own_gmail():
+    import base64
+    import email
+    uid = C.user_id(KEY_A)
+    C.remember_report(uid, _env_nvda(), '¿Cómo va Nvidia?', 'es', 'texto')
+    pid = C.propose_report(uid, C.last_report(uid))
+    assert 'tu propio Gmail' in C.pending(uid)[0]['summary']
+    p = C.take(uid, pid)
+    h = GmailHTTP()
+    res = C.send_report(uid, p, http=h)
+    assert res == {'ok': True, 'to': 'yo@gmail.com', 'message_id': 'msg_1', 'bytes': res['bytes']}
+    send = [c for c in h.calls if c[1] == '/tools/execute/proxy' and c[3]['method'] == 'POST'][0][3]
+    assert send['connected_account_id'] == 'ca_gmail' and send['endpoint'].endswith('/messages/send')
+    msg = email.message_from_bytes(base64.urlsafe_b64decode(send['body']['raw']))
+    assert msg['To'] == 'yo@gmail.com' and 'Nvidia' in msg['Subject']
+    att = [part for part in msg.walk() if part.get_content_type() == 'application/pdf']
+    assert len(att) == 1 and att[0].get_payload(decode=True).startswith(b'%PDF-')
+
+
+def test_chat_email_report_only_prepares():
+    from core import khipu_chat as kc
+    uid = C.user_id(KEY_A)
+    with pytest.raises(kc.ToolFailure):
+        kc.x_email_report(apps_user=uid)                     # nada que enviar todavía
+    C.remember_report(uid, _env_nvda(), '¿Cómo va Nvidia?', 'es')
+    with pytest.raises(kc.ToolFailure):
+        kc.x_email_report(to='no-es-correo', apps_user=uid)
+    r = kc.x_email_report(to='socio@fondo.com', apps_user=uid)
+    assert r['status'] == 'waiting_for_user_confirmation' and r['to'] == 'socio@fondo.com'
+    assert C.pending(uid)[0]['tool'] == C.REPORT_TOOL
+    assert kc._server_args('email_report', {'apps_user': 'kh_x'}, {'apps_user': uid})['apps_user'] == uid
+
+
+def test_report_endpoint_creates_pending_only():
+    c = _client()
+    r = c.post('/api/connectors/report', json={'env': _env_nvda(), 'question': 'q', 'to': 'a@b.co'},
+               headers={'X-Khipu-Owner': KEY_A})
+    assert r.status_code == 200 and r.get_json()['pending'][0]['tool'] == C.REPORT_TOOL
+    assert c.post('/api/connectors/report', json={'env': _env_nvda(), 'to': 'malo'},
+                  headers={'X-Khipu-Owner': KEY_A}).status_code == 400

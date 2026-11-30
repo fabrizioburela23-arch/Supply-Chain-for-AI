@@ -17,25 +17,25 @@ Lo calcula `scripts/build_vault.py` leyendo el código (sin IA). Sirve para enco
 
 | Qué | Cuántos |
 |---|---|
-| Archivos de código (Python, JS, HTML) | 268 |
-| Líneas de código | 155.058 |
+| Archivos de código (Python, JS, HTML) | 269 |
+| Líneas de código | 155.486 |
 | Archivos de datos del catálogo | 30 |
 | Archivos de prueba | 285 |
-| Documentos | 33 |
-| Rutas HTTP | 278 |
+| Documentos | 34 |
+| Rutas HTTP | 279 |
 | Grupos de API | 62 |
 | Herramientas MCP | 35 |
 | Variables de entorno | 171 |
 | Sesiones de trabajo | 113 |
-| Aristas `calls_endpoint` | 802 |
-| Aristas `defines_endpoint` | 313 |
-| Aristas `imports` | 2.493 |
+| Aristas `calls_endpoint` | 804 |
+| Aristas `defines_endpoint` | 314 |
+| Aristas `imports` | 2.496 |
 | Aristas `loads_script` | 100 |
-| Aristas `mentions_in_session` | 635 |
+| Aristas `mentions_in_session` | 637 |
 | Aristas `reads_env` | 242 |
 | Aristas `references_file` | 72 |
-| Aristas `tested_by` | 1.954 |
-| Aristas `uses_global` | 486 |
+| Aristas `tested_by` | 1.955 |
+| Aristas `uses_global` | 487 |
 
 ## Nodos "dios" (más conectados)
 
@@ -49,9 +49,9 @@ Conexiones de código entre archivos (importa, usa globales, carga, nombra, llam
 | [[ontology.db.py]] | 62 | 52 | 10 | [[Capa Ontología y grafo temporal]] |
 | [[engine.cockpit.js]] | 54 | 15 | 39 | [[Capa Interfaz (Khipus OS)]] |
 | [[nodes.nodes_seed.js]] | 44 | 43 | 1 | [[Capa Datos del catálogo]] |
+| [[core.__init__.py]] | 41 | 41 | 0 | [[Capa Infraestructura]] |
 | [[core.governance.py]] | 41 | 36 | 5 | [[Capa Infraestructura]] |
 | [[core.http.py]] | 41 | 39 | 2 | [[Capa Infraestructura]] |
-| [[core.__init__.py]] | 40 | 40 | 0 | [[Capa Infraestructura]] |
 | [[core.decisions.py]] | 38 | 31 | 7 | [[Capa Infraestructura]] |
 | [[core.khipu_chat.py]] | 38 | 7 | 31 | [[Capa Chat y agentes]] |
 | [[ontology.api.py]] | 37 | 12 | 25 | [[Capa Ontología y grafo temporal]] |

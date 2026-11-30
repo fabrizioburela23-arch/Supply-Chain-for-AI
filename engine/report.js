@@ -90,15 +90,25 @@
     return w;
   }
 
-  // el botón «📄 Informe PDF» de cada respuesta con contenido (lo pide engine/khipu_chat.js fillReply)
+  // ✉️ el MISMO informe en PDF por TU Gmail: lo prepara engine/connectors.js (aquí no hay red: el papel no inventa nada)
+  function mail(d, question) { if (W.KhipuConnectors && W.KhipuConnectors.mailReport) W.KhipuConnectors.mailReport(d, question); }
+
+  // los botones «📄 Informe PDF» y «✉️ Correo» de cada respuesta con contenido (los pide engine/khipu_chat.js fillReply)
   function button(el, d, gui, question) {
     d = d || {};
     if (d.error || !(gui || (d.ai && String(d.answer || '').length > 160))) return null;
     var b = W.document.createElement('button'); b.className = 'kc-act kc-report'; b.type = 'button';
     b.textContent = '📄 ' + L('Informe PDF', 'PDF report');
     b.addEventListener('click', function () { open(el, question); });
-    return b;
+    var on = W.KhipuConnectors && W.KhipuConnectors._state && W.KhipuConnectors._state.enabled;
+    if (!on) return b;
+    var wrap = W.document.createElement('span'); wrap.style.display = 'contents';
+    var m = W.document.createElement('button'); m.className = 'kc-act kc-report-mail'; m.type = 'button';
+    m.textContent = '✉️ ' + L('Enviar por correo', 'Email it');
+    m.addEventListener('click', function () { mail(d, question); });
+    wrap.appendChild(b); wrap.appendChild(m);
+    return wrap;
   }
 
-  W.KhipuReport = { open: open, html: html, button: button };
+  W.KhipuReport = { open: open, html: html, button: button, mail: mail };
 })();

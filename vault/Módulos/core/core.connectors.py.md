@@ -3,14 +3,14 @@ tipo: "modulo"
 capa: "Infraestructura"
 ruta: "core/connectors.py"
 lenguaje: "python"
-lineas: 231
+lineas: 341
 aliases: ["core/connectors.py"]
 tags: ["capa/infraestructura", "tipo/modulo"]
 ---
 
 # core/connectors.py
 
-> Módulo · capa [[Capa Infraestructura]] · 231 líneas · `core/connectors.py`
+> Módulo · capa [[Capa Infraestructura]] · 341 líneas · `core/connectors.py`
 
 ## Para qué sirve
 
@@ -33,12 +33,20 @@ tags: ["capa/infraestructura", "tipo/modulo"]
 - `take(uid, pid)` — Saca la pendiente (una sola vez) si es de esta persona. _(línea 216)_
 - `drop(uid, pid)` _(línea 226)_
 - `status()` _(línea 230)_
+- `remember_report(uid, env, question, lang=…, answer=…)` _(línea 245)_
+- `last_report(uid)` _(línea 256)_
+- `valid_email(s)` _(línea 264)_
+- `propose_report(uid, report, to=…, subject=…, note=…)` — Pendiente de «enviar este informe por correo». `report` = {env, question, lang, answer}. _(línea 269)_
+- `account_id(uid, app, http=…)` _(línea 286)_
+- `proxy(uid, app, endpoint, method=…, body=…, http=…)` _(línea 295)_
+- `build_mime(to, subject, text, pdf_bytes, filename)` _(línea 305)_
+- `send_report(uid, pending_item, http=…)` — Arma el PDF y lo manda por el Gmail de la persona. → {'ok', 'to', 'message_id'} _(línea 320)_
 
 **Internas** (empiezan con `_`): `_req`, `_clip`, `_params_summary`, `_auth_config`, `_gc`
 
 ## Depende de
 
-_Nada interno._
+- [[core.report_pdf.py]] — importa `build_pdf`
 
 ## Lo usan
 

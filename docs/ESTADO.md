@@ -12,6 +12,14 @@ estuvo conectado hasta su retiro el 2026-10-13, decisión #6).
 **Para ahorrar tokens: lee SOLO esta sección.** Todo lo de abajo es HISTORIAL (3.400+ líneas): no leerlo entero;
 buscar con grep el tema que toque (p. ej. `grep -n "LOTE L" docs/ESTADO.md`).
 
+**2026-11-29 — ✉️ INFORME EN PDF POR CORREO + plan de COMUNICADOS:**
+- `core/report_pdf.py` (reportlab, nueva dependencia en requirements/constraints): el PDF del MISMO sobre kblocks/1.
+- `core/connectors.py`: última respuesta por persona en memoria (2 h), `propose_report` (pendiente), `send_report`
+  (MIME con PDF adjunto → proxy de Composio → API de Gmail; vacío = a tu propio Gmail). Chat: `email_report`.
+  Botón «✉️ Enviar por correo» junto a «📄 Informe PDF» (lógica en engine/connectors.js; report.js sigue sin red).
+- Plan siguiente (pedido de Fabrizio): `docs/COMUNICADOS.md` — listas de contactos, WhatsApp, envío a listas y agente
+  de comunicados programado con aprobación permanente con PIN.
+
 **2026-11-26 — 🧩 CONECTORES (Composio): Khipus usa las apps de cada persona por UNA puerta:**
 - `core/connectors.py` (REST v3.1: /tools, /tools/execute/{slug}, /auth_configs, /connected_accounts(/link)); persona =
   huella de X-Khipu-Owner («kh_…»); auth gestionada por Composio (Khipus nunca ve contraseñas).

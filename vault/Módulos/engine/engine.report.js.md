@@ -3,14 +3,14 @@ tipo: "modulo"
 capa: "Interfaz (Khipus OS)"
 ruta: "engine/report.js"
 lenguaje: "javascript"
-lineas: 104
+lineas: 114
 aliases: ["engine/report.js"]
 tags: ["capa/interfaz", "tipo/modulo"]
 ---
 
 # engine/report.js
 
-> Módulo · capa [[Capa Interfaz (Khipus OS)]] · 104 líneas · `engine/report.js`
+> Módulo · capa [[Capa Interfaz (Khipus OS)]] · 114 líneas · `engine/report.js`
 
 ## Para qué sirve
 
@@ -23,6 +23,7 @@ tags: ["capa/interfaz", "tipo/modulo"]
 ## Depende de
 
 - [[engine.app_main.js]] — usa `LANG`
+- [[engine.connectors.js]] — usa `KhipuConnectors`
 - [[engine.toast.js]] — usa `KhipuToast`
 
 Se carga en [[app.html]] en la posición **93 de 108** (línea 3247), después de [[engine.khipu_chat.js]] y antes de [[engine.uiprefs.js]].

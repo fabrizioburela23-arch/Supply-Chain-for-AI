@@ -1,7 +1,7 @@
 ---
 tipo: "capa"
 capa: "Infraestructura"
-archivos: 53
+archivos: 54
 tags: ["capa/infraestructura", "tipo/capa"]
 ---
 
@@ -9,7 +9,7 @@ tags: ["capa/infraestructura", "tipo/capa"]
 
 > La base: server.py, IA en cascada y su gasto, PIN, HTTP saneado, reloj del servidor, service worker, sincronización.
 
-**53 archivos · 28.525 líneas.** Volver al [[00 Mapa de Khipus]].
+**54 archivos · 28.888 líneas.** Volver al [[00 Mapa de Khipus]].
 
 Variables de entorno: [[Índice de variables de entorno]].
 
@@ -36,6 +36,7 @@ Variables de entorno: [[Índice de variables de entorno]].
 - [[core.ledger_ddl.py]] — 374 líneas · DDL idempotente de los registros que SOLO crecen (docs/INFRA_OPERATIVA.md §2.1, §4.3).
 - [[core.ledger_api.py]] — 359 líneas · lectura del libro de decisiones: /api/ledger/\* (docs/INFRA_OPERATIVA.md §2.9; paso 6).
 - [[core.impls.py]] — 349 líneas · IMPLEMENTACIONES RETENIDAS (docs/INFRA_OPERATIVA.md §5.2 «Implementaciones retenidas»; paso 24).
+- [[core.connectors.py]] — 341 líneas · 🧩 CONECTORES: Khipus usa tus apps (Gmail, Sheets, Slack, Notion, Calendar…) por UNA sola puerta, Composio (2026-11-26, pedido de Fabrizio: «algo que …
 - [[core.ai_calls.py]] — 317 líneas · registro append-only de CADA pedido a la IA (docs/INFRA_OPERATIVA.md §2.6, paso 21; GV-11).
 - [[core.retention.py]] — 312 líneas · PURGA POR RETENCIÓN del libro (docs/INFRA_OPERATIVA.md §2.7; paso 26; decisión D3).
 - [[sw.js]] — 296 líneas · Khipu Finance — Service Worker Servido por server.py en /sw.js con cabecera Service-Worker-Allowed: / CACHE va en la línea 6 (regla de despliegue #1: …
@@ -46,9 +47,9 @@ Variables de entorno: [[Índice de variables de entorno]].
 - [[core.pin.py]] — 260 líneas · verificación ÚNICA del PIN de operador (X-Trade-Pin).
 - [[core.ops_check.py]] — 257 líneas · O1 (misión de reparación 2026-10-04): chequeo del sistema EN el servidor, guardado y consultable.
 - [[core.celestrak.py]] — 255 líneas · satélites reales (CelesTrak) para el Space Monitor y el texto de Khipu.
-- [[core.connectors.py]] — 231 líneas · 🧩 CONECTORES: Khipus usa tus apps (Gmail, Sheets, Slack, Notion, Calendar…) por UNA sola puerta, Composio (2026-11-26, pedido de Fabrizio: «algo que …
 - [[core.price_sim.py]] — 229 líneas · «¿ya tocó fondo? ¿hasta dónde puede caer?»: simulación Monte Carlo del PRECIO de una acción.
 - [[core.identity.py]] — 227 líneas · QUIÉN actúa (docs/INFRA_OPERATIVA.md §1.2 paso 1, §2.2 y §8.1; paso 5 del plan).
+- [[core.report_pdf.py]] — 227 líneas · el INFORME en PDF hecho en el SERVIDOR (2026-11-29, pedido de Fabrizio: «mándame ese informe por correo»). engine/report.js imprime en el navegador; …
 - [[scripts.build_governance.py]] — 226 líneas · mantiene governance/manifest.json (docs/INFRA_OPERATIVA.md §5.1-§5.3; paso 9).
 - [[core.sim_report.py]] — 206 líneas · INFORME de la simulación de escenarios (2026-10-21, «que parezca un producto»).
 - [[core.governance_preview.py]] — 191 líneas · "¿qué cambia para mí?" de una versión de artefacto ANTES de activarla (paso 12; pieza mínima del flujo de gobernanza §5.3 de docs/INFRA_OPERATIVA.md).
@@ -56,9 +57,9 @@ Variables de entorno: [[Índice de variables de entorno]].
 - [[security_audit.py]] — 182 líneas · Khipu Finance (Fase 2H)
 - [[core.governance_shadow.py]] — 179 líneas · FORMAS PROPUESTAS EN SOMBRA junto a las vigentes (docs/INFRA_OPERATIVA.md §5.3; paso 25).
 - [[engine.sync.js]] — 139 líneas · SINCRONIZACIÓN ENTRE DISPOSITIVOS (carteras, perfil, posiciones)
+- [[core.connectors_api.py]] — 134 líneas · /api/connectors/\* : la ventana 🧩 Conectores (engine/connectors.js) habla con esto.
 - [[core.prices_api.py]] — 125 líneas · /api/prices/\* y /api/instruments/\* (BRECHAS bloque 2: la memoria de los números). Nunca /v1/\*.
 - [[core.scheduler.py]] — 116 líneas · tareas periódicas del SERVIDOR (misión de reparación 2026-10-04, R5).
-- [[core.connectors_api.py]] — 108 líneas · /api/connectors/\* : la ventana 🧩 Conectores (engine/connectors.js) habla con esto.
 - [[scripts.fetch_ledger_anchor.py]] — 98 líneas · baja el ANCLA DIARIA pública del libro de decisiones y la guarda fuera de la base (docs/INFRA_OPERATIVA.md §2.8, paso 7, decisión D7). La corre el …
 - [[core.model_router.py]] — 89 líneas · ROUTER DE MODELOS del chat (2026-11-07, pedido de Fabrizio: «request → router → modelo pequeño / mediano / frontera, y que ese router sea Jev»).
 - [[core.config.py]] — 82 líneas · variables de entorno compartidas entre server y ontology.

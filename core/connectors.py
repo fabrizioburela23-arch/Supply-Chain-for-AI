@@ -229,3 +229,113 @@ def drop(uid, pid):
 
 def status():
     return {'enabled': enabled(), 'base': base(), 'pending': len(_PENDING), 'suggested': list(SUGGESTED)}
+
+
+# ── INFORME por correo (2026-11-29, pedido de Fabrizio: «mándame ese informe por correo electrónico») ──────────
+# La última respuesta de cada persona queda en memoria (2 h) para que «mándamelo» sepa QUÉ informe; el PDF se arma
+# en el servidor (core/report_pdf.py) y sale por SU Gmail con el proxy de Composio (API de Gmail, MIME con adjunto).
+# Siempre como pendiente: clic + PIN (connectors_api.confirm). Nunca a otra cuenta que la de la persona.
+REPORT_TOOL = 'KHIPUS_EMAIL_REPORT'
+REPORT_TTL_S = 2 * 3600
+GMAIL_API = 'https://gmail.googleapis.com/gmail/v1/users/me'
+_EMAIL_RX = re.compile(r'^[A-Za-z0-9._%+\-]{1,64}@[A-Za-z0-9.\-]{1,190}\.[A-Za-z]{2,24}$')
+_LAST = {}             # uid → {'env', 'question', 'lang', 'answer', 'at'}
+
+
+def remember_report(uid, env, question, lang='es', answer=''):
+    if not uid:
+        return
+    with _LOCK:
+        _LAST[uid] = {'env': env if isinstance(env, dict) else None, 'question': str(question or '')[:300],
+                      'lang': 'en' if lang == 'en' else 'es', 'answer': str(answer or '')[:8000], 'at': time.time()}
+        if len(_LAST) > 500:
+            for k in sorted(_LAST, key=lambda k: _LAST[k]['at'])[:100]:
+                _LAST.pop(k, None)
+
+
+def last_report(uid):
+    with _LOCK:
+        r = _LAST.get(uid)
+        if not r or time.time() - r['at'] > REPORT_TTL_S:
+            return None
+        return dict(r)
+
+
+def valid_email(s):
+    s = str(s or '').strip()
+    return s if _EMAIL_RX.match(s) else None
+
+
+def propose_report(uid, report, to=None, subject=None, note=None):
+    """Pendiente de «enviar este informe por correo». `report` = {env, question, lang, answer}."""
+    to = valid_email(to) if to else None
+    q = report.get('question') or ''
+    subj = str(subject or '').strip()[:150] or (('Informe Khipus: ' if report.get('lang') != 'en' else 'Khipus report: ')
+                                                + q[:110])
+    es = report.get('lang') != 'en'
+    summary = ((f'Enviar el informe «{q[:80]}» en PDF a ' + (to or 'tu propio Gmail')) if es else
+               (f'Send the report "{q[:80]}" as a PDF to ' + (to or 'your own Gmail')))
+    args = {'to': to or '', 'subject': subj, 'note': str(note or '')[:1500]}
+    pid = propose(uid, REPORT_TOOL, 'gmail', args, summary)
+    with _LOCK:
+        if pid in _PENDING:
+            _PENDING[pid]['report'] = {k: report.get(k) for k in ('env', 'question', 'lang', 'answer')}
+    return pid
+
+
+def account_id(uid, app, http=None):
+    data = _req('GET', '/connected_accounts', params={'user_ids': [uid], 'toolkit_slugs': [app], 'statuses': ['ACTIVE'],
+                                                      'limit': 5}, http=http)
+    for it in data.get('items') or []:
+        if str(it.get('status') or '').upper() == 'ACTIVE' and it.get('id'):
+            return it['id']
+    raise ConnectorError(f'{app} no está conectada: conéctala en 🧩 Conectores', 'not_connected', 400)
+
+
+def proxy(uid, app, endpoint, method='GET', body=None, http=None):
+    data = _req('POST', '/tools/execute/proxy', body={'connected_account_id': account_id(uid, app, http=http),
+                                                      'user_id': uid, 'endpoint': endpoint, 'method': method,
+                                                      'body': body}, http=http)
+    st = int(data.get('status') or 0)
+    if st >= 400:
+        raise ConnectorError(f'{app}: HTTP {st} — {_clip(data.get("data"), 200)}', 'upstream', 502)
+    return data.get('data') or {}
+
+
+def build_mime(to, subject, text, pdf_bytes, filename):
+    import base64
+    from email.mime.application import MIMEApplication
+    from email.mime.multipart import MIMEMultipart
+    from email.mime.text import MIMEText
+    msg = MIMEMultipart()
+    msg['To'] = to
+    msg['Subject'] = subject
+    msg.attach(MIMEText(text, 'plain', 'utf-8'))
+    part = MIMEApplication(pdf_bytes, _subtype='pdf')
+    part.add_header('Content-Disposition', 'attachment', filename=filename)
+    msg.attach(part)
+    return base64.urlsafe_b64encode(msg.as_bytes()).decode('ascii')
+
+
+def send_report(uid, pending_item, http=None):
+    """Arma el PDF y lo manda por el Gmail de la persona. → {'ok', 'to', 'message_id'}"""
+    from core.report_pdf import build_pdf
+    rep = pending_item.get('report') or {}
+    args = pending_item.get('arguments') or {}
+    to = valid_email(args.get('to'))
+    if not to:
+        prof = proxy(uid, 'gmail', GMAIL_API + '/profile', 'GET', http=http)
+        to = valid_email(prof.get('emailAddress'))
+        if not to:
+            raise ConnectorError('no pude leer tu dirección de Gmail', 'upstream', 502)
+    es = rep.get('lang') != 'en'
+    pdf = build_pdf(rep.get('env'), rep.get('question') or '', rep.get('lang') or 'es', rep.get('answer') or '')
+    stamp = time.strftime('%Y-%m-%d')
+    text = (str(args.get('note') or '').strip() + '\n\n' if args.get('note') else '') + (
+        'Adjunto el informe de Khipus Finance Intelligence. Cada cifra lleva su fuente y hora. '
+        'Información, no recomendación de inversión.' if es else
+        'Attached is the Khipus Finance Intelligence report. Every figure carries its source and time. '
+        'Information, not investment advice.')
+    raw = build_mime(to, args.get('subject') or 'Khipus', text, pdf, f'khipus-informe-{stamp}.pdf')
+    sent = proxy(uid, 'gmail', GMAIL_API + '/messages/send', 'POST', body={'raw': raw}, http=http)
+    return {'ok': True, 'to': to, 'message_id': sent.get('id'), 'bytes': len(pdf)}

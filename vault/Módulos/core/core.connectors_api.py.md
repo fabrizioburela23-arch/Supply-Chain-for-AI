@@ -3,14 +3,14 @@ tipo: "modulo"
 capa: "Infraestructura"
 ruta: "core/connectors_api.py"
 lenguaje: "python"
-lineas: 108
+lineas: 134
 aliases: ["core/connectors_api.py"]
 tags: ["capa/infraestructura", "tipo/modulo"]
 ---
 
 # core/connectors_api.py
 
-> Módulo · capa [[Capa Infraestructura]] · 108 líneas · `core/connectors_api.py`
+> Módulo · capa [[Capa Infraestructura]] · 134 líneas · `core/connectors_api.py`
 
 ## Para qué sirve
 
@@ -18,11 +18,12 @@ tags: ["capa/infraestructura", "tipo/modulo"]
 
 ## API pública
 
-- `status()` _(línea 37)_
-- `pending_list()` — Ligero (no llama a Composio): lo consulta engine/connectors.js para pedir confirmación al instante. _(línea 54)_
-- `link()` _(línea 62)_
-- `confirm()` _(línea 75)_
-- `discard()` _(línea 106)_
+- `status()` _(línea 38)_
+- `pending_list()` — Ligero (no llama a Composio): lo consulta engine/connectors.js para pedir confirmación al instante. _(línea 55)_
+- `link()` _(línea 63)_
+- `confirm()` _(línea 76)_
+- `report()` — Botón «✉️ Enviar por correo» del informe: deja PENDIENTE el envío de ESA respuesta (la confirma la persona). _(línea 110)_
+- `discard()` _(línea 132)_
 
 **Internas** (empiezan con `_`): `_uid`, `_body`, `_err`
 
@@ -48,6 +49,7 @@ _Además lo importan 1 pruebas (lista abajo)._
 | `POST` | `/api/connectors/discard` | `discard` | [[engine.connectors.js]], 1 prueba |
 | `POST` | `/api/connectors/link` | `link` | [[engine.connectors.js]] |
 | `GET` | `/api/connectors/pending` | `pending_list` | [[engine.connectors.js]], 1 prueba |
+| `POST` | `/api/connectors/report` | `report` | [[engine.connectors.js]], 1 prueba |
 | `GET` | `/api/connectors/status` | `status` | [[engine.connectors.js]] |
 
 Grupos: [[API connectors]]

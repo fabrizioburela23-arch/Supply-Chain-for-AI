@@ -36,3 +36,5 @@ cryptography>=41.0.0
 # Índice de riesgo geopolítico (GPR, Caldara-Iacoviello): se publica SOLO en .xls (core/gpr.py, 2026-10-05).
 # Sin este paquete la capa dice "no disponible"; el resto funciona.
 xlrd>=2.0.1
+# Informe en PDF hecho en el servidor para mandarlo por correo (core/report_pdf.py, 2026-11-29)
+reportlab>=4.0

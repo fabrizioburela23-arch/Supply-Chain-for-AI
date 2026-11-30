@@ -119,7 +119,8 @@ CON_DECISION = {
 # brecha (CAMBIA algo y todavía no deja decisión: pendiente, ver docs/CIERRE_INFRA.md)
 SIN_DECISION = {
     'POST /api/connectors/link': 'sesion',      # pide el enlace OFICIAL de inicio de sesión de la app (OAuth en Composio)
-    'POST /api/connectors/discard': 'personal',  # descarta una acción pendiente propia (memoria, nada se ejecutó)
+    'POST /api/connectors/discard': 'personal',
+    'POST /api/connectors/report': 'personal',    # deja PENDIENTE el envío del informe (en memoria); enviar = /confirm con PIN  # descarta una acción pendiente propia (memoria, nada se ejecutó)
     'POST /api/quotes/live': 'lectura',
     'POST /api/trade/sleeves/agent/parse': 'ia',   # la IA solo PROPONE la configuración; guardar = el PATCH con PIN
     'POST /api/ontology/import/plan': 'lectura',   # plan PURO (lote K, E2.3): no escribe nada

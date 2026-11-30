@@ -39,6 +39,7 @@ _Nada interno._
 - [[core.khipu_chat.py]] — lo importa
 - [[core.portfolio_ai.py]] — lo importa
 - [[core.replay.py]] — lo importa
+- [[core.report_pdf.py]] — lo importa
 - [[core.scenario_engine.py]] — lo importa
 - [[core.screener.py]] — lo importa
 - [[core.semantic.py]] — lo importa

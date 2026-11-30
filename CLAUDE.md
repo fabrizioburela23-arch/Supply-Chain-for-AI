@@ -42,6 +42,7 @@ activar kernel 2.0.0 / shapes / gates / guard con PIN, Railway). Empezar por ah�
 - Chat con interfaz generativa (`core/genui/`, `engine/genui*.js`, GENUI off|shadow|on + bandera `kh_genui`).
 - 🧩 Conectores (Composio): `core/connectors.py` + `/api/connectors/*` + herramientas del chat `apps_search`/`apps_run` +
   `engine/connectors.js`. LEER directo; ESCRIBIR queda PENDIENTE (15 min) hasta clic + PIN con decisión en el libro.
+  Informe en PDF por Gmail: `core/report_pdf.py` + `email_report` (plan de Comunicados: `docs/COMUNICADOS.md`).
 - A2UI v1.0 (Google): `core/genui/a2ui.py` traduce kblocks/1 (catálogo Khipus o básico; `context.ui_format='a2ui'`) y
   `engine/a2ui.js` pinta A2UI en Khipus OS (beta, bandera `kh_a2ui`). Las cifras siguen saliendo SOLO de core/genui.
 - Escala a 5.000 (lote J), importador de empresas + países ISO-2 + categorías (lote K), 386 empresas + panel 📥 Importar +
