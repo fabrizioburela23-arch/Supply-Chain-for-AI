@@ -3,14 +3,14 @@ tipo: "modulo"
 capa: "Ontología y grafo temporal"
 ruta: "ontology/db.py"
 lenguaje: "python"
-lineas: 276
+lineas: 277
 aliases: ["ontology/db.py"]
 tags: ["capa/ontologia", "tipo/modulo"]
 ---
 
 # ontology/db.py
 
-> Módulo · capa [[Capa Ontología y grafo temporal]] · 276 líneas · `ontology/db.py`
+> Módulo · capa [[Capa Ontología y grafo temporal]] · 277 líneas · `ontology/db.py`
 
 ## Para qué sirve
 
@@ -30,6 +30,7 @@ conexión a Postgres (fuente única de verdad de la ontología).
 
 - [[brokerage.models.py]] — importa `(dinámico: brokerage.models)`
 - [[core.__init__.py]] — importa `signals`
+- [[core.comms.py]] — importa `(dinámico: core.comms)`
 - [[core.governance.py]] — importa `governance`
 - [[core.ledger_ddl.py]] — importa `ledger_ddl`
 - [[core.ops_check.py]] — importa `(dinámico: core.ops_check)`
@@ -47,6 +48,8 @@ conexión a Postgres (fuente única de verdad de la ontología).
 - [[core.agents_api.py]] — lo importa
 - [[core.ai_calls.py]] — lo importa
 - [[core.ai_usage.py]] — lo importa
+- [[core.comms.py]] — lo importa
+- [[core.comms_api.py]] — lo importa
 - [[core.connectors_api.py]] — lo importa
 - [[core.decide.py]] — lo importa
 - [[core.decision_sites.py]] — lo importa
@@ -112,7 +115,7 @@ conexión a Postgres (fuente única de verdad de la ontología).
 - herramienta MCP `run_research` → [[API herramientas MCP]]
 - herramienta MCP `submit_order` → [[API herramientas MCP]]
 
-_Además lo importan 104 pruebas (lista abajo)._
+_Además lo importan 105 pruebas (lista abajo)._
 
 ## Variables de entorno que lee (solo nombres)
 
@@ -142,6 +145,7 @@ _Además lo importan 104 pruebas (lista abajo)._
 - [[tests.test_cierre_infra.py]]
 - [[tests.test_cleanup_server.py]]
 - [[tests.test_committee_os_narr.py]]
+- [[tests.test_comms.py]]
 - [[tests.test_connectors.py]]
 - [[tests.test_gates_resulting_state.py]]
 - [[tests.test_genui_k_server.py]]

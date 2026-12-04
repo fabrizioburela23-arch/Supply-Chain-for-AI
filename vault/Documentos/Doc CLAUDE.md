@@ -3,14 +3,14 @@ tipo: "documento"
 capa: "Documentación"
 ruta: "CLAUDE.md"
 lenguaje: "markdown"
-lineas: 522
+lineas: 524
 aliases: ["CLAUDE.md"]
 tags: ["capa/documentacion", "tipo/documento"]
 ---
 
 # CLAUDE.md
 
-> Documento · capa [[Capa Documentación]] · 522 líneas · `CLAUDE.md`
+> Documento · capa [[Capa Documentación]] · 524 líneas · `CLAUDE.md`
 
 ## De qué trata
 
@@ -23,6 +23,7 @@ Khipus Finance Intelligence — CLAUDE.md — Terminal financiero (estilo Bloomb
 - [[brokerage.service.py]]
 - [[core.ai.py]]
 - [[core.ai_usage.py]]
+- [[core.comms.py]]
 - [[core.company_data.py]]
 - [[core.config.py]]
 - [[core.connectors.py]]
@@ -58,7 +59,6 @@ Khipus Finance Intelligence — CLAUDE.md — Terminal financiero (estilo Bloomb
 - [[Doc CHAT_UI_GENERATIVA]]
 - [[Doc CIERRE_INFRA]]
 - [[Doc CLAUDE_DETALLE]]
-- [[Doc COMUNICADOS]]
 - [[Doc INFRA_OPERATIVA]]
 - [[Doc JEV]]
 - [[Doc KHIPUS_OS]]
@@ -74,6 +74,7 @@ Khipus Finance Intelligence — CLAUDE.md — Terminal financiero (estilo Bloomb
 - [[engine.app_trade_panel.js]]
 - [[engine.cockpit.js]]
 - [[engine.command_center.js]]
+- [[engine.comms.js]]
 - [[engine.connectors.js]]
 - [[engine.crypto.js]]
 - [[engine.desktop.js]]

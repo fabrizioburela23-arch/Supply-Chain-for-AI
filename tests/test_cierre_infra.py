@@ -109,6 +109,11 @@ CON_DECISION = {
     'POST /oauth/token': 'policy.change (mcp.oauth: canje sync; rotación del refresh async)',
     'POST /oauth/revoke': 'policy.change (mcp.oauth)',
     'POST /api/connectors/confirm': 'policy.change (connectors.execute: app + acción + nombres de campos; PIN)',
+    'POST /api/comms/lists': 'policy.change (comms.list: nombre + cantidad + consentimiento, nunca correos; PIN)',
+    'POST /api/comms/lists/<list_id>/delete': 'policy.change (comms.list; PIN)',
+    'POST /api/comms/programs': 'policy.change (comms.program: agente programado = aprobación permanente; PIN)',
+    'POST /api/comms/programs/<program_id>/delete': 'policy.change (comms.program; PIN)',
+    'POST /api/comms/programs/<program_id>/run': 'policy.change (comms.send: lista + cantidad; PIN)',
 }
 
 # ── 2. Rutas sin decisión, con su motivo ─────────────────────────────────────────────────────────────────────────
@@ -120,7 +125,8 @@ CON_DECISION = {
 SIN_DECISION = {
     'POST /api/connectors/link': 'sesion',      # pide el enlace OFICIAL de inicio de sesión de la app (OAuth en Composio)
     'POST /api/connectors/discard': 'personal',
-    'POST /api/connectors/report': 'personal',    # deja PENDIENTE el envío del informe (en memoria); enviar = /confirm con PIN  # descarta una acción pendiente propia (memoria, nada se ejecutó)
+    'POST /api/connectors/report': 'personal',
+    'POST /api/comms/send': 'personal',            # deja PENDIENTE el envío a una lista; enviar = /api/connectors/confirm con PIN    # deja PENDIENTE el envío del informe (en memoria); enviar = /confirm con PIN  # descarta una acción pendiente propia (memoria, nada se ejecutó)
     'POST /api/quotes/live': 'lectura',
     'POST /api/trade/sleeves/agent/parse': 'ia',   # la IA solo PROPONE la configuración; guardar = el PATCH con PIN
     'POST /api/ontology/import/plan': 'lectura',   # plan PURO (lote K, E2.3): no escribe nada

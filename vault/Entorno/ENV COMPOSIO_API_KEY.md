@@ -16,6 +16,7 @@ tags: ["capa/infraestructura", "tipo/variable"]
 
 ## Pruebas que la fijan o nombran
 
+- [[tests.test_comms.py]]
 - [[tests.test_connectors.py]]
 
 ## ¿Está documentada en CLAUDE.md?

@@ -17,25 +17,25 @@ Lo calcula `scripts/build_vault.py` leyendo el código (sin IA). Sirve para enco
 
 | Qué | Cuántos |
 |---|---|
-| Archivos de código (Python, JS, HTML) | 269 |
-| Líneas de código | 155.598 |
+| Archivos de código (Python, JS, HTML) | 272 |
+| Líneas de código | 156.353 |
 | Archivos de datos del catálogo | 30 |
-| Archivos de prueba | 285 |
+| Archivos de prueba | 286 |
 | Documentos | 34 |
-| Rutas HTTP | 279 |
-| Grupos de API | 62 |
+| Rutas HTTP | 285 |
+| Grupos de API | 63 |
 | Herramientas MCP | 35 |
-| Variables de entorno | 171 |
+| Variables de entorno | 173 |
 | Sesiones de trabajo | 113 |
-| Aristas `calls_endpoint` | 804 |
-| Aristas `defines_endpoint` | 314 |
-| Aristas `imports` | 2.497 |
-| Aristas `loads_script` | 100 |
-| Aristas `mentions_in_session` | 637 |
-| Aristas `reads_env` | 242 |
+| Aristas `calls_endpoint` | 811 |
+| Aristas `defines_endpoint` | 320 |
+| Aristas `imports` | 2.520 |
+| Aristas `loads_script` | 101 |
+| Aristas `mentions_in_session` | 641 |
+| Aristas `reads_env` | 245 |
 | Aristas `references_file` | 72 |
-| Aristas `tested_by` | 1.956 |
-| Aristas `uses_global` | 487 |
+| Aristas `tested_by` | 1.968 |
+| Aristas `uses_global` | 491 |
 
 ## Nodos "dios" (más conectados)
 
@@ -43,25 +43,25 @@ Conexiones de código entre archivos (importa, usa globales, carga, nombra, llam
 
 | Archivo | Total | Entran | Salen | Capa |
 |---|---|---|---|---|
-| [[app.html]] | 131 | 30 | 101 | [[Capa Interfaz (Khipus OS)]] |
-| [[engine.app_main.js]] | 117 | 70 | 47 | [[Capa Interfaz (Khipus OS)]] |
-| [[server.py]] | 102 | 31 | 71 | [[Capa Infraestructura]] |
-| [[ontology.db.py]] | 62 | 52 | 10 | [[Capa Ontología y grafo temporal]] |
-| [[engine.cockpit.js]] | 54 | 15 | 39 | [[Capa Interfaz (Khipus OS)]] |
+| [[app.html]] | 133 | 31 | 102 | [[Capa Interfaz (Khipus OS)]] |
+| [[engine.app_main.js]] | 118 | 71 | 47 | [[Capa Interfaz (Khipus OS)]] |
+| [[server.py]] | 104 | 31 | 73 | [[Capa Infraestructura]] |
+| [[ontology.db.py]] | 65 | 54 | 11 | [[Capa Ontología y grafo temporal]] |
+| [[engine.cockpit.js]] | 55 | 15 | 40 | [[Capa Interfaz (Khipus OS)]] |
 | [[nodes.nodes_seed.js]] | 44 | 43 | 1 | [[Capa Datos del catálogo]] |
+| [[core.http.py]] | 42 | 40 | 2 | [[Capa Infraestructura]] |
 | [[core.__init__.py]] | 41 | 41 | 0 | [[Capa Infraestructura]] |
 | [[core.governance.py]] | 41 | 36 | 5 | [[Capa Infraestructura]] |
-| [[core.http.py]] | 41 | 39 | 2 | [[Capa Infraestructura]] |
+| [[core.khipu_chat.py]] | 40 | 8 | 32 | [[Capa Chat y agentes]] |
 | [[core.decisions.py]] | 38 | 31 | 7 | [[Capa Infraestructura]] |
-| [[core.khipu_chat.py]] | 38 | 7 | 31 | [[Capa Chat y agentes]] |
 | [[ontology.api.py]] | 37 | 12 | 25 | [[Capa Ontología y grafo temporal]] |
 | [[mcp_server.tools.py]] | 36 | 7 | 29 | [[Capa MCP y API]] |
 | [[engine.app_coordinator.js]] | 35 | 16 | 19 | [[Capa Interfaz (Khipus OS)]] |
+| [[ontology.models.py]] | 34 | 30 | 4 | [[Capa Ontología y grafo temporal]] |
 | [[core.identity.py]] | 33 | 31 | 2 | [[Capa Infraestructura]] |
 | [[engine.resolve.js]] | 33 | 21 | 12 | [[Capa Chat y agentes]] |
-| [[ontology.models.py]] | 33 | 29 | 4 | [[Capa Ontología y grafo temporal]] |
+| [[engine.toast.js]] | 33 | 30 | 3 | [[Capa Interfaz (Khipus OS)]] |
 | [[engine.khipu_chat.js]] | 32 | 7 | 25 | [[Capa Chat y agentes]] |
-| [[engine.toast.js]] | 32 | 29 | 3 | [[Capa Interfaz (Khipus OS)]] |
 | [[core.world.py]] | 31 | 21 | 10 | [[Capa Datos en vivo (cotizaciones, mundo, espacio, fundamentales)]] |
 
 ## Módulos sin pruebas (23)
@@ -128,12 +128,13 @@ Se exportan a `window` pero nadie más las lee. Si "se usa dentro de su archivo"
 | `window.settleGraph` | [[engine.app_main.js]] | sí | sí (solo pruebas) |
 | `window.xrayImpact` | [[engine.xray.js]] | **no** | sí (solo pruebas) |
 
-## Rutas definidas que nadie llama (7)
+## Rutas definidas que nadie llama (8)
 
 Posible código muerto: ni la pantalla, ni el servidor, ni las pruebas, ni los scripts nombran la ruta.
 
 | Método | Ruta | Función | Módulo |
 |---|---|---|---|
+| `POST` | `/api/comms/send` | `send` | [[core.comms_api.py]] |
 | `GET` | `/api/ontology/gates` | `gates_status` | [[ontology.api.py]] |
 | `GET` | `/api/prices/eod/<path:symbol>` | `prices_eod` | [[core.prices_api.py]] |
 | `GET` | `/api/research/agents` | `agents` | [[research.api.py]] |

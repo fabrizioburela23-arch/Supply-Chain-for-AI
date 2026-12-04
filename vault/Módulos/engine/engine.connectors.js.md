@@ -26,7 +26,7 @@ tags: ["capa/interfaz", "tipo/modulo"]
 - [[engine.app_main.js]] — usa `BASE`, `LANG`
 - [[engine.toast.js]] — usa `KhipuToast`
 
-Se carga en [[app.html]] en la posición **96 de 108** (línea 3250), después de [[engine.a2ui.js]] y antes de [[engine.desktop.js]].
+Se carga en [[app.html]] en la posición **96 de 109** (línea 3250), después de [[engine.a2ui.js]] y antes de [[engine.comms.js]].
 
 ## Lo usan
 

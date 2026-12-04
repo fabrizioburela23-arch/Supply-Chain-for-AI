@@ -2,13 +2,13 @@
 tipo: "sesion"
 capa: "Documentación"
 fecha: "2026-09-28"
-ruta: "docs/ESTADO.md#L2144"
+ruta: "docs/ESTADO.md#L2148"
 tags: ["capa/documentacion", "tipo/sesion"]
 ---
 
 # SESIÓN 2026-09-28 (b) — Estado en bolsa VERIFICADO (sw v142-143)
 
-> Sesión de trabajo · `docs/ESTADO.md` línea 2144 (72 líneas) · [[Índice de sesiones]]
+> Sesión de trabajo · `docs/ESTADO.md` línea 2148 (72 líneas) · [[Índice de sesiones]]
 
 ## Resumen
 

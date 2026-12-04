@@ -25,7 +25,7 @@ LECTOR A2UI v1.0 de Khipus OS (2026-11-25, pedido de Fabrizio: «interfaz intera
 - [[engine.app_main.js]] — usa `LANG`
 - [[engine.genui.js]] — usa `KhipuGenUI`
 
-Se carga en [[app.html]] en la posición **95 de 108** (línea 3249), después de [[engine.uiprefs.js]] y antes de [[engine.connectors.js]].
+Se carga en [[app.html]] en la posición **95 de 109** (línea 3249), después de [[engine.uiprefs.js]] y antes de [[engine.connectors.js]].
 
 ## Lo usan
 

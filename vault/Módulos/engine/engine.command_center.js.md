@@ -38,11 +38,11 @@ Khipu Command Center (Khipu Finance) UN SOLO Khipu: el botón original del heade
 - [[engine.xray.js]] — usa `openXRay`
 - [[nodes.nodes_seed.js]] — usa `NODES`
 
-Se carga en [[app.html]] en la posición **101 de 108** (línea 3255), después de [[engine.live.js]] y antes de [[sim.scenario_builder.js]].
+Se carga en [[app.html]] en la posición **102 de 109** (línea 3256), después de [[engine.live.js]] y antes de [[sim.scenario_builder.js]].
 
 ## Lo usan
 
-- [[app.html]] — lo carga con `<script>` (posición 101)
+- [[app.html]] — lo carga con `<script>` (posición 102)
 - [[app.html]] — usa `BixbyCC`
 
 ## Endpoints que llama

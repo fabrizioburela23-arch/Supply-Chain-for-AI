@@ -3,14 +3,14 @@ tipo: "modulo"
 capa: "Infraestructura"
 ruta: "core/connectors_api.py"
 lenguaje: "python"
-lineas: 134
+lineas: 148
 aliases: ["core/connectors_api.py"]
 tags: ["capa/infraestructura", "tipo/modulo"]
 ---
 
 # core/connectors_api.py
 
-> Módulo · capa [[Capa Infraestructura]] · 134 líneas · `core/connectors_api.py`
+> Módulo · capa [[Capa Infraestructura]] · 148 líneas · `core/connectors_api.py`
 
 ## Para qué sirve
 
@@ -22,13 +22,14 @@ tags: ["capa/infraestructura", "tipo/modulo"]
 - `pending_list()` — Ligero (no llama a Composio): lo consulta engine/connectors.js para pedir confirmación al instante. _(línea 55)_
 - `link()` _(línea 63)_
 - `confirm()` _(línea 76)_
-- `report()` — Botón «✉️ Enviar por correo» del informe: deja PENDIENTE el envío de ESA respuesta (la confirma la persona). _(línea 110)_
-- `discard()` _(línea 132)_
+- `report()` — Botón «✉️ Enviar por correo» del informe: deja PENDIENTE el envío de ESA respuesta (la confirma la persona). _(línea 124)_
+- `discard()` _(línea 146)_
 
 **Internas** (empiezan con `_`): `_uid`, `_body`, `_err`
 
 ## Depende de
 
+- [[core.comms.py]] — importa `comms`
 - [[core.connectors.py]] — importa `connectors`
 - [[core.decision_sites.py]] — importa `decision_sites`
 - [[core.http.py]] — importa `rate_limit`
@@ -39,13 +40,13 @@ tags: ["capa/infraestructura", "tipo/modulo"]
 
 - [[server.py]] — lo importa
 
-_Además lo importan 1 pruebas (lista abajo)._
+_Además lo importan 2 pruebas (lista abajo)._
 
 ## Endpoints que define
 
 | Método | Ruta | Función | Lo llaman |
 |---|---|---|---|
-| `POST` | `/api/connectors/confirm` | `confirm` | [[engine.connectors.js]], 1 prueba |
+| `POST` | `/api/connectors/confirm` | `confirm` | [[engine.connectors.js]], 2 pruebas |
 | `POST` | `/api/connectors/discard` | `discard` | [[engine.connectors.js]], 1 prueba |
 | `POST` | `/api/connectors/link` | `link` | [[engine.connectors.js]] |
 | `GET` | `/api/connectors/pending` | `pending_list` | [[engine.connectors.js]], 1 prueba |
@@ -56,4 +57,5 @@ Grupos: [[API connectors]]
 
 ## Pruebas que lo cubren
 
+- [[tests.test_comms.py]]
 - [[tests.test_connectors.py]]

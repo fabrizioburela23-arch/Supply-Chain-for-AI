@@ -6,7 +6,7 @@ tags: ["capa/pruebas", "tipo/indice"]
 
 # Índice de pruebas
 
-285 archivos de prueba. Correr todo: `python -m pytest tests/ -q`.
+286 archivos de prueba. Correr todo: `python -m pytest tests/ -q`.
 
 | Prueba | Funciones test_ | Módulos que cubre |
 |---|---|---|
@@ -67,6 +67,7 @@ tags: ["capa/pruebas", "tipo/indice"]
 | [[tests.test_committee_os_pf_apply.py]] | 2 | 1 |
 | [[tests.test_committee_os_pf_tokens.py]] | 9 | 2 |
 | [[tests.test_committee_os_ui.py]] | 11 | 7 |
+| [[tests.test_comms.py]] | 8 | 12 |
 | [[tests.test_company_data.py]] | 28 | 3 |
 | [[tests.test_config_env_strip.py]] | 3 | 1 |
 | [[tests.test_connectors.py]] | 19 | 11 |

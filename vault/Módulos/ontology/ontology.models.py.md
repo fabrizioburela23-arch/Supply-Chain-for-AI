@@ -36,6 +36,7 @@ esquema SQLAlchemy de la ontología.
 ## Lo usan
 
 - [[brokerage.models.py]] — lo importa
+- [[core.comms.py]] — lo importa
 - [[core.ops_check.py]] — lo importa
 - [[matrix.api.py]] — lo importa
 - [[matrix.engine.py]] — lo importa
@@ -68,7 +69,7 @@ esquema SQLAlchemy de la ontología.
 - herramienta MCP `get_company` → [[API herramientas MCP]]
 - herramienta MCP `get_ontology_object` → [[API herramientas MCP]]
 
-_Además lo importan 77 pruebas (lista abajo)._
+_Además lo importan 78 pruebas (lista abajo)._
 
 ## Pruebas que lo cubren
 
@@ -81,6 +82,7 @@ _Además lo importan 77 pruebas (lista abajo)._
 - [[tests.test_checkpoints.py]]
 - [[tests.test_cierre_infra.py]]
 - [[tests.test_committee_os_narr.py]]
+- [[tests.test_comms.py]]
 - [[tests.test_gates_resulting_state.py]]
 - [[tests.test_genui_k_server.py]]
 - [[tests.test_genui_ledger.py]]

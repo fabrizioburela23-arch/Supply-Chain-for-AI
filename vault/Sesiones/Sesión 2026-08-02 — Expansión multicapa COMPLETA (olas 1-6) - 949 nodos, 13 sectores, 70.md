@@ -2,13 +2,13 @@
 tipo: "sesion"
 capa: "Documentación"
 fecha: "2026-08-02"
-ruta: "docs/ESTADO.md#L2503"
+ruta: "docs/ESTADO.md#L2507"
 tags: ["capa/documentacion", "tipo/sesion"]
 ---
 
 # SESIÓN 2026-08-02 — Expansión multicapa COMPLETA (olas 1-6): 949 nodos, 13 sectores, 70 factores latentes
 
-> Sesión de trabajo · `docs/ESTADO.md` línea 2503 (43 líneas) · [[Índice de sesiones]]
+> Sesión de trabajo · `docs/ESTADO.md` línea 2507 (43 líneas) · [[Índice de sesiones]]
 
 ## Resumen
 

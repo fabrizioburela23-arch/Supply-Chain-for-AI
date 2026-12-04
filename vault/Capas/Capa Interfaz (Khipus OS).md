@@ -1,7 +1,7 @@
 ---
 tipo: "capa"
 capa: "Interfaz (Khipus OS)"
-archivos: 36
+archivos: 37
 tags: ["capa/interfaz", "tipo/capa"]
 ---
 
@@ -9,13 +9,13 @@ tags: ["capa/interfaz", "tipo/capa"]
 
 > Lo que ves en pantalla: la Cabina / Khipus OS, ventanas, pestañas, mapa, avisos y estilos.
 
-**36 archivos · 31.288 líneas.** Volver al [[00 Mapa de Khipus]].
+**37 archivos · 31.462 líneas.** Volver al [[00 Mapa de Khipus]].
 
 ## Archivos
 
-- [[engine.cockpit.js]] — 5.076 líneas · CABINA DE BIXBY · el modo pantalla completa Khipu deja de ser un botón: SE VUELVE la pantalla. - Arriba: el orbe/logo de Khipu + estado (escuchando / …
+- [[engine.cockpit.js]] — 5.077 líneas · CABINA DE BIXBY · el modo pantalla completa Khipu deja de ser un botón: SE VUELVE la pantalla. - Arriba: el orbe/logo de Khipu + estado (escuchando / …
 - [[engine.app_main.js]] — 4.850 líneas · Global error reporter — shows uncaught JS errors on screen (no devtools needed)
-- [[app.html]] — 3.571 líneas
+- [[app.html]] — 3.572 líneas
 - [[engine.app_coordinator.js]] — 2.718 líneas · Khipu Core Coordinator
 - [[engine.oswindows.js]] — 1.646 líneas · VENTANAS NATIVAS de Khipus OS (2026-10-06)
 - [[engine.genui.js]] — 1.435 líneas · RESPUESTAS VISUALES del chat (kblocks/1): docs/CHAT_UI_GENERATIVA.md §7. Dibuja; NUNCA calcula cifras. DOM seguro, 17 tipos, acciones solo …
@@ -41,6 +41,7 @@ tags: ["capa/interfaz", "tipo/capa"]
 - [[engine.genui_progress.js]] — 198 líneas · RESPUESTAS VISUALES PROGRESIVAS (F3, docs/CHAT_UI_GENERATIVA.md §6): el motor del chat que pinta los bloques provisionales y hace ATERRIZAR la …
 - [[engine.connectors.js]] — 190 líneas · 🧩 CONECTORES (tus apps) en Khipus OS (2026-11-26, pedido de Fabrizio: «algo que se conecte a todo, sin un MCP por cada cosa»). Puerta única: Composio …
 - [[engine.pricehist.js]] — 189 líneas · 🩺 Sistema → «Historia de precios» (BRECHAS bloque 2: la memoria de los números). Muestra cuánta historia guarda Khipus (cierres diarios ajustados, …
+- [[engine.comms.js]] — 172 líneas · 📣 COMUNICADOS en Khipus OS (2026-12-04, pedido de Fabrizio: «a cada persona que pone dinero le mando un email cada que yo diga, o le programo a un …
 - [[engine.loading.js]] — 159 líneas · Sistema de animaciones de carga por NIVEL DE ESPERA. Pedido de Fabrizio (2026-07-14): "que todo lo que tarde tenga una animación de carga adecuada; …
 - [[engine.mascot.js]] — 136 líneas · MASCOTAS BURBUJA de Khipus OS (2026-10-06)
 - [[engine.layers.js]] — 132 líneas · SISTEMA DE CAPAS DEL MAPA (petición día 1 de Fabrizio) El mapa deja de ser "todo o nada": enciendes/apagas información como capas. Cada capa = un …
@@ -61,9 +62,9 @@ tags: ["capa/interfaz", "tipo/capa"]
 | usa a | [[Capa Datos en vivo (cotizaciones, mundo, espacio, fundamentales)]] | 23 |
 | la usa | [[Capa Dinero (carteras, trading, corretaje)]] | 22 |
 | usa a | [[Capa Cuantitativo (matrices, tensores, riesgo)]] | 18 |
+| usa a | [[Capa Infraestructura]] | 15 |
 | la usa | [[Capa Cuantitativo (matrices, tensores, riesgo)]] | 14 |
 | usa a | [[Capa Dinero (carteras, trading, corretaje)]] | 14 |
-| usa a | [[Capa Infraestructura]] | 14 |
 | usa a | [[Capa Ontología y grafo temporal]] | 14 |
 | la usa | [[Capa Ontología y grafo temporal]] | 13 |
 | la usa | [[Capa Comité]] | 10 |

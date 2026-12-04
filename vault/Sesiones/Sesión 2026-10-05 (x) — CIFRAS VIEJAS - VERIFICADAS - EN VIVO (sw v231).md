@@ -2,13 +2,13 @@
 tipo: "sesion"
 capa: "Documentación"
 fecha: "2026-10-05"
-ruta: "docs/ESTADO.md#L1262"
+ruta: "docs/ESTADO.md#L1266"
 tags: ["capa/documentacion", "tipo/sesion"]
 ---
 
 # SESIÓN 2026-10-05 (x) — CIFRAS VIEJAS → VERIFICADAS / EN VIVO (sw v231)
 
-> Sesión de trabajo · `docs/ESTADO.md` línea 1262 (19 líneas) · [[Índice de sesiones]]
+> Sesión de trabajo · `docs/ESTADO.md` línea 1266 (19 líneas) · [[Índice de sesiones]]
 
 ## Resumen
 

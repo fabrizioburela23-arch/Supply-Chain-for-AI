@@ -3,14 +3,14 @@ tipo: "documento"
 capa: "Documentación"
 ruta: "docs/COMUNICADOS.md"
 lenguaje: "markdown"
-lineas: 26
+lineas: 36
 aliases: ["docs/COMUNICADOS.md"]
 tags: ["capa/documentacion", "tipo/documento"]
 ---
 
 # docs/COMUNICADOS.md
 
-> Documento · capa [[Capa Documentación]] · 26 líneas · `docs/COMUNICADOS.md`
+> Documento · capa [[Capa Documentación]] · 36 líneas · `docs/COMUNICADOS.md`
 
 ## De qué trata
 
@@ -18,6 +18,8 @@ tags: ["capa/documentacion", "tipo/documento"]
 
 ## Menciona
 
+- [[core.comms.py]]
+- [[core.comms_api.py]]
 - [[core.report_pdf.py]]
 - [[core.scheduler.py]]
 

@@ -429,7 +429,7 @@ def _pf_name(v):
 
 def _server_args(name, args, context):
     """Copia de `args` sin lo que el modelo no puede elegir, más lo que pone el servidor. Nunca lanza."""
-    if name in ('apps_search', 'apps_run', 'email_report') and isinstance(args, dict):
+    if name in ('apps_search', 'apps_run', 'email_report', 'send_to_list') and isinstance(args, dict):
         out = {k: v for k, v in args.items() if k != 'apps_user'}       # la persona la pone el servidor, nunca el modelo
         out['apps_user'] = (context or {}).get('apps_user') if isinstance(context, dict) else None
         return out
@@ -1144,6 +1144,35 @@ def x_email_report(to='', subject='', note='', apps_user=None):
     return {'status': 'waiting_for_user_confirmation', 'pending_id': pid, 'report_of': rep['question'],
             'to': to or 'the user\'s own Gmail', 'attachment': 'PDF',
             'note': 'NOT sent yet: Khipus shows a confirmation; it is sent only after the user confirms with PIN.'}
+
+
+@_extra('send_to_list', 'list:string, subject?:string, note?:string',
+        "Send the user's LAST Khipus answer as a PDF report to one of THEIR contact lists (📣 Comunicados, e.g. "
+        '"Inversionistas") from their Gmail, BCC. Use it when they ask to send this to their investors / partners / a '
+        'list. It is NOT sent now: the user confirms with a click + PIN; say so in one line. If the list does not '
+        'exist, tell them to create it in 📣 Comunicados.', available=_apps_available)
+def x_send_to_list(list, subject='', note='', apps_user=None):  # noqa: A002 — nombre del parámetro = el del modelo
+    from core import comms as _comms
+    from core import connectors as _cn
+    from ontology.db import ontology_available, session_scope
+    if not apps_user:
+        raise ToolFailure('no browser key: the user must open Khipus in their browser')
+    if not ontology_available():
+        raise ToolFailure('lists need the database, which is not available now')
+    rep = _cn.last_report(apps_user)
+    if not rep:
+        raise ToolFailure('there is no recent Khipus answer to send (ask the question first)')
+    with session_scope() as s:
+        lst = _comms.find_list(s, apps_user, list)
+        if lst is None:
+            names = [x['name'] for x in _comms.lists_of(s, apps_user)]
+            raise ToolFailure(f'no list named {_clip(list, 60)!r}; the user has: {names or "no lists yet"}')
+        if not lst.consent or not lst.members:
+            raise ToolFailure(f'list {lst.name!r} has no contacts with confirmed consent')
+        pid = _comms.propose_list_send(apps_user, lst, rep, subject=subject, note=note)
+        n, name = len(lst.members), lst.name
+    return {'status': 'waiting_for_user_confirmation', 'pending_id': pid, 'list': name, 'recipients': n,
+            'report_of': rep['question'], 'note': 'NOT sent yet: it goes BCC after the user confirms with PIN.'}
 
 
 def execute_tool(name, args, app=None, lang=None):
@@ -3361,7 +3390,7 @@ def run_chat(message, history=None, lang='es', context=None, app=None, budget_s=
     try:      # «mándame ese informe por correo»: la última respuesta de esta persona (memoria 2 h, solo si hay Conectores)
         _au = (context or {}).get('apps_user') if isinstance(context, dict) else None
         _used = {t.get('name') for t in out.get('tools_used') or [] if isinstance(t, dict)}
-        if _au and out.get('answer') and not out.get('error') and not _used & {'email_report', 'apps_run', 'apps_search'}:
+        if _au and out.get('answer') and not out.get('error') and not _used & {'email_report', 'apps_run', 'apps_search', 'send_to_list'}:
             from core import connectors as _cn
             if _cn.enabled():
                 _env = ui[0] if isinstance(ui, tuple) and ui and isinstance(ui[0], dict) else None

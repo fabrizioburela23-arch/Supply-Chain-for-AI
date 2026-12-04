@@ -3,14 +3,14 @@ tipo: "modulo"
 capa: "Infraestructura"
 ruta: "core/connectors.py"
 lenguaje: "python"
-lineas: 429
+lineas: 434
 aliases: ["core/connectors.py"]
 tags: ["capa/infraestructura", "tipo/modulo"]
 ---
 
 # core/connectors.py
 
-> Módulo · capa [[Capa Infraestructura]] · 429 líneas · `core/connectors.py`
+> Módulo · capa [[Capa Infraestructura]] · 434 líneas · `core/connectors.py`
 
 ## Para qué sirve
 
@@ -41,8 +41,8 @@ tags: ["capa/infraestructura", "tipo/modulo"]
 - `propose_report(uid, report, to=…, subject=…, note=…)` — Pendiente de «enviar este informe por correo». `report` = {env, question, lang, answer}. _(línea 357)_
 - `account_id(uid, app, http=…)` _(línea 374)_
 - `proxy(uid, app, endpoint, method=…, body=…, http=…)` _(línea 383)_
-- `build_mime(to, subject, text, pdf_bytes, filename)` _(línea 393)_
-- `send_report(uid, pending_item, http=…)` — Arma el PDF y lo manda por el Gmail de la persona. → {'ok', 'to', 'message_id'} _(línea 408)_
+- `build_mime(to, subject, text, pdf_bytes, filename, bcc=…)` _(línea 393)_
+- `send_report(uid, pending_item, http=…)` — Arma el PDF y lo manda por el Gmail de la persona. → {'ok', 'to', 'message_id'} _(línea 410)_
 
 **Internas** (empiezan con `_`): `_req`, `_clip`, `_params_summary`, `_item`, `_score`, `_auth_config`, `_gc`
 
@@ -52,10 +52,12 @@ tags: ["capa/infraestructura", "tipo/modulo"]
 
 ## Lo usan
 
+- [[core.comms.py]] — lo importa
+- [[core.comms_api.py]] — lo importa
 - [[core.connectors_api.py]] — lo importa
 - [[core.khipu_chat.py]] — lo importa
 
-_Además lo importan 1 pruebas (lista abajo)._
+_Además lo importan 2 pruebas (lista abajo)._
 
 ## Variables de entorno que lee (solo nombres)
 
@@ -66,6 +68,7 @@ _Además lo importan 1 pruebas (lista abajo)._
 
 ## Pruebas que lo cubren
 
+- [[tests.test_comms.py]]
 - [[tests.test_connectors.py]]
 
 ## Mencionado en sesiones de trabajo

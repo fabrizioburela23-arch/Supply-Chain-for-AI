@@ -218,6 +218,9 @@ try:
             # hechos → curador → aplicar lo seguro), aunque nadie tenga la app abierta. ONTOLOGY_AUTO=off lo apaga.
             from ontology import curation_loop as _curation_loop
             _curation_loop.start()
+            # 2026-12-04: 📣 agente de comunicados (envíos programados a tus listas, aprobados con PIN)
+            from core import comms as _comms
+            _comms.start(app)
     except Exception as _e2:  # noqa: BLE001
         log.warning('init_schema (ontología) no corrió (la app sigue): %s', _e2)
 except Exception as _e:  # noqa: BLE001
@@ -240,7 +243,7 @@ import importlib as _importlib
 for _mod, _bp_name in (('core.world', 'world_bp'), ('research.committee_api', 'committee_bp'),
                        ('brokerage.api', 'brokerage_bp'), ('mcp_server.api', 'mcp_bp'),
                        ('core.space', 'space_bp'), ('core.portfolio_ai', 'portfolio_ai_bp'),
-                       ('core.khipu_chat', 'khipu_chat_bp'), ('core.connectors_api', 'connectors_bp'),
+                       ('core.khipu_chat', 'khipu_chat_bp'), ('core.connectors_api', 'connectors_bp'), ('core.comms_api', 'comms_bp'),
                        ('core.portfolio_reports_api', 'portfolio_reports_bp'), ('core.decide_api', 'decide_bp'), ('brokerage.sleeves', 'sleeves_bp'),
                        ('core.ledger_api', 'ledger_bp'),    # INFRA_OPERATIVA paso 6: libro de decisiones /api/ledger/*
                        ('core.governance_api', 'governance_bp'),    # paso 9: registro de gobernanza /api/governance/*

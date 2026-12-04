@@ -25,11 +25,11 @@ ESCRITORIO KHIPU (K1, 2026-10-04)
 - [[engine.app_main.js]] — usa `LANG`
 - [[engine.toast.js]] — usa `KhipuToast`
 
-Se carga en [[app.html]] en la posición **97 de 108** (línea 3251), después de [[engine.connectors.js]] y antes de [[engine.simreport.js]].
+Se carga en [[app.html]] en la posición **98 de 109** (línea 3252), después de [[engine.comms.js]] y antes de [[engine.simreport.js]].
 
 ## Lo usan
 
-- [[app.html]] — lo carga con `<script>` (posición 97)
+- [[app.html]] — lo carga con `<script>` (posición 98)
 - [[engine.cockpit.js]] — usa `KhipuDesk`
 - [[engine.khipu_chat.js]] — usa `KhipuDesk`
 - [[engine.voice.js]] — usa `KhipuDesk`

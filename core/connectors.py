@@ -390,13 +390,15 @@ def proxy(uid, app, endpoint, method='GET', body=None, http=None):
     return data.get('data') or {}
 
 
-def build_mime(to, subject, text, pdf_bytes, filename):
+def build_mime(to, subject, text, pdf_bytes, filename, bcc=None):
     import base64
     from email.mime.application import MIMEApplication
     from email.mime.multipart import MIMEMultipart
     from email.mime.text import MIMEText
     msg = MIMEMultipart()
     msg['To'] = to
+    if bcc:                                   # comunicados: la lista va en copia OCULTA (nadie ve a los demás)
+        msg['Bcc'] = ', '.join(bcc)
     msg['Subject'] = subject
     msg.attach(MIMEText(text, 'plain', 'utf-8'))
     part = MIMEApplication(pdf_bytes, _subtype='pdf')
@@ -424,6 +426,9 @@ def send_report(uid, pending_item, http=None):
         'Información, no recomendación de inversión.' if es else
         'Attached is the Khipus Finance Intelligence report. Every figure carries its source and time. '
         'Information, not investment advice.')
-    raw = build_mime(to, args.get('subject') or 'Khipus', text, pdf, f'khipus-informe-{stamp}.pdf')
+    if args.get('footer'):
+        text += '\n\n' + str(args['footer'])[:400]
+    bcc = [e for e in (args.get('bcc') or []) if valid_email(e)][:200]
+    raw = build_mime(to, args.get('subject') or 'Khipus', text, pdf, f'khipus-informe-{stamp}.pdf', bcc=bcc)
     sent = proxy(uid, 'gmail', GMAIL_API + '/messages/send', 'POST', body={'raw': raw}, http=http)
-    return {'ok': True, 'to': to, 'message_id': sent.get('id'), 'bytes': len(pdf)}
+    return {'ok': True, 'to': to, 'message_id': sent.get('id'), 'bytes': len(pdf), **({'bcc': len(bcc)} if bcc else {})}

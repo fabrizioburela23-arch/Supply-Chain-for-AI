@@ -302,6 +302,7 @@ VOICE_SCREENS = {
     'guia': ('Guía', 'Guide'),
     'sistema': ('Sistema', 'System'),
     'apps': ('Conectores (tus apps)', 'Connectors (your apps)'),
+    'comms': ('Comunicados', 'Communications'),
     'mcp': ('Conectar IAs', 'Connect AIs'),
     'universe': ('Universo 3D', '3D universe'),
 }
@@ -327,6 +328,7 @@ _VOICE_SCREEN_HINTS = {
     'brief': 'the daily intelligence summary',
     'guia': 'help and how to use the app',
     'sistema': 'system health, AI spend and the activity log',
+    'comms': 'contact lists (investors, partners) and scheduled agents that email them Khipus reports',
     'apps': "connect the user's own apps (Gmail, Calendar, Sheets, Slack, Notion…) through Composio and confirm pending actions",
     'mcp': 'connect external AIs (Claude, ChatGPT…) to Khipus',
     'universe': '3D universe view of the network',

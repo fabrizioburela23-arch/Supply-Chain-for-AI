@@ -9,7 +9,7 @@ tags: ["capa/ontologia", "tipo/capa"]
 
 > La fuente de verdad del grafo: eventos bitemporales en Postgres, acciones auditadas, reconciliación y el tiempo en el mapa.
 
-**39 archivos · 19.515 líneas.** Volver al [[00 Mapa de Khipus]].
+**39 archivos · 19.516 líneas.** Volver al [[00 Mapa de Khipus]].
 
 ## Archivos
 
@@ -33,7 +33,7 @@ tags: ["capa/ontologia", "tipo/capa"]
 - [[ontology.vocabulary.py]] — 315 líneas · REGISTRO ÚNICO del vocabulario del grafo.
 - [[scripts.import_companies.py]] — 311 líneas · terminal del importador de fichas khipus.company/1 (EXPANSION_5K E2.4).
 - [[ontology.provenance.py]] — 285 líneas · Phase 1 · M1: procedencia de primera clase.
-- [[ontology.db.py]] — 276 líneas · conexión a Postgres (fuente única de verdad de la ontología).
+- [[ontology.db.py]] — 277 líneas · conexión a Postgres (fuente única de verdad de la ontología).
 - [[engine.hypergraph.js]] — 273 líneas · Hipergrafos temporales agénticos para Khipu Finance Una hiper-arista conecta MÚLTIPLES nodos a la vez (un evento que afecta a N empresas) y tiene …
 - [[engine.reconcile.js]] — 257 líneas · G3 (misión de reparación 2026-10-04) 🩺 Diagnóstico → "Grafo: base vs catálogo". Muestra el dry-run de ontology/reconcile.py (GET …
 - [[ontology.vocabulary.json]] — 256 líneas · REGISTRO ÚNICO del vocabulario del grafo. Añadir un tipo de objeto, un tipo de relación o un sector se hace AQUÍ (dato), no editando código en 29 …
@@ -57,8 +57,8 @@ tags: ["capa/ontologia", "tipo/capa"]
 
 | Dirección | Capa | Conexiones |
 |---|---|---|
-| usa a | [[Capa Infraestructura]] | 52 |
-| la usa | [[Capa Infraestructura]] | 43 |
+| usa a | [[Capa Infraestructura]] | 53 |
+| la usa | [[Capa Infraestructura]] | 46 |
 | usa a | [[Capa Datos del catálogo]] | 34 |
 | la usa | [[Capa Investigación]] | 15 |
 | la usa | [[Capa Interfaz (Khipus OS)]] | 14 |

@@ -6,7 +6,7 @@ tags: ["capa/mcp-api", "tipo/indice"]
 
 # Índice de la API
 
-279 rutas HTTP en 62 grupos + 35 herramientas MCP.
+285 rutas HTTP en 63 grupos + 35 herramientas MCP.
 
 | Grupo | Rutas | Definidas en |
 |---|---|---|
@@ -17,6 +17,7 @@ tags: ["capa/mcp-api", "tipo/indice"]
 | [[API candles]] | 1 | [[server.py]] |
 | [[API canvas]] | 1 | [[server.py]] |
 | [[API committee]] | 14 | [[research.committee_api.py]] |
+| [[API comms]] | 6 | [[core.comms_api.py]] |
 | [[API company]] | 3 | [[server.py]] |
 | [[API connectors]] | 6 | [[core.connectors_api.py]] |
 | [[API crypto]] | 4 | [[server.py]] |

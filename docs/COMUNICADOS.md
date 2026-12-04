@@ -8,6 +8,16 @@ gráficos… si a cada persona que pone dinero le mando un email cada que yo dig
 - «✉️ Enviar por correo» (botón del informe) y herramienta del chat `email_report`: PDF adjunto por TU Gmail (proxy de
   Composio a la API de Gmail). Siempre pendiente → clic + PIN → decisión `connectors.execute` en el libro.
 
+## Hecho (2026-12-04) — fases 1, 3 y 4 (canal: Gmail)
+- `core/comms.py`: tablas `comm_lists` (nombre, miembros, consentimiento) y `comm_programs` (qué informar, lista, día
+  y hora UTC, estado, próxima/última vuelta y resultado). `core/comms_api.py`: /api/comms/* (todo lo que guarda o
+  envía con PIN y policy.change comms.list / comms.program / comms.send — nombres y cantidades, nunca correos).
+- Envío: el MISMO PDF por el Gmail del dueño, a sí mismo con la lista en **Bcc**, pie «responde BAJA».
+- Chat: `send_to_list` («mándalo a Inversionistas») → pendiente → confirmación con PIN (connectors_api.confirm).
+- Agente: hilo propio cada 5 min (`comms.start`), pregunta a Khipu, si hay «cifra no verificada» o error NO envía y lo
+  anota en `last_result`. Tope diario COMMS_DAILY_MAX (200). Ventana «📣 Comunicados» (Herramientas → Invertir).
+- Falta: WhatsApp (número aparte + plantillas de Meta), baja automática leyendo respuestas «BAJA».
+
 ## Fases siguientes (cada una desplegable sola)
 1. **Contactos y listas** («Inversionistas», «Socios»): nombre + canal (correo / WhatsApp / Slack) + consentimiento.
    Viven en Postgres por dueño; el chat las usa por nombre («manda esto a mis inversionistas»).

@@ -8,16 +8,18 @@ tags: ["capa/documentacion", "tipo/sesion"]
 
 # ▶ PRÓXIMA SESIÓN — EMPEZAR AQUÍ (2026-10-16)
 
-> Sesión de trabajo · `docs/ESTADO.md` línea 10 (235 líneas) · [[Índice de sesiones]]
+> Sesión de trabajo · `docs/ESTADO.md` línea 10 (239 líneas) · [[Índice de sesiones]]
 
 ## Resumen
 
-\*\*Para ahorrar tokens: lee SOLO esta sección.\*\* Todo lo de abajo es HISTORIAL (3.400+ líneas): no leerlo entero; buscar con grep el tema que toque (p. ej. `grep -n "LOTE L" docs/ESTADO.md`). \*\*2026-11-29 — ✉️ INFORME EN PDF POR CORREO + plan de COMUNICADOS:\*\* - `core/report_pdf.py` (reportlab, nueva dependencia en requirements/constraints): el PDF del MISMO sobre kblocks/1.
+\*\*Para ahorrar tokens: lee SOLO esta sección.\*\* Todo lo de abajo es HISTORIAL (3.400+ líneas): no leerlo entero; buscar con grep el tema que toque (p. ej. `grep -n "LOTE L" docs/ESTADO.md`). \*\*2026-12-04 — 📣 COMUNICADOS (listas + envío a lista + agente programado):\*\* ver `docs/COMUNICADOS.md` («Hecho»). `core/comms.py` + `core/comms_api.py` + `engine/comms.js` + chat `send_to_list`; Bcc + pie de baja; consentimiento
 
 ## Archivos que menciona
 
 - [[app.html]]
 - [[brokerage.sleeves.py]]
+- [[core.comms.py]]
+- [[core.comms_api.py]]
 - [[core.connectors.py]]
 - [[core.khipu_chat.py]]
 - [[core.model_router.py]]
@@ -36,6 +38,7 @@ tags: ["capa/documentacion", "tipo/sesion"]
 - [[Doc COMUNICADOS]]
 - [[engine.a2ui.js]]
 - [[engine.brief.js]]
+- [[engine.comms.js]]
 - [[engine.connectors.js]]
 - [[engine.genui.js]]
 - [[engine.report.js]]
@@ -52,6 +55,7 @@ tags: ["capa/documentacion", "tipo/sesion"]
 - [[scripts.research_batch.py]]
 - [[tests.test_agent_signals_one_tap.py]]
 - [[tests.test_brief_portfolio_card.py]]
+- [[tests.test_comms.py]]
 - [[tests.test_genui_plan.py]]
 - [[tests.test_ia_concreta_plan.py]]
 - [[tests.test_news_facts.py]]

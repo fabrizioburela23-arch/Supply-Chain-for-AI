@@ -1,7 +1,7 @@
 ---
 tipo: "capa"
 capa: "Infraestructura"
-archivos: 54
+archivos: 56
 tags: ["capa/infraestructura", "tipo/capa"]
 ---
 
@@ -9,13 +9,13 @@ tags: ["capa/infraestructura", "tipo/capa"]
 
 > La base: server.py, IA en cascada y su gasto, PIN, HTTP saneado, reloj del servidor, service worker, sincronización.
 
-**54 archivos · 28.983 líneas.** Volver al [[00 Mapa de Khipus]].
+**56 archivos · 29.532 líneas.** Volver al [[00 Mapa de Khipus]].
 
 Variables de entorno: [[Índice de variables de entorno]].
 
 ## Archivos
 
-- [[server.py]] — 4.959 líneas · Khipu Finance v1 Backend proxy ligero para el ecosistema de inteligencia de inversión.
+- [[server.py]] — 4.962 líneas · Khipu Finance v1 Backend proxy ligero para el ecosistema de inteligencia de inversión.
 - [[scripts.build_vault.py]] — 3.492 líneas · BÓVEDA DE OBSIDIAN + GRAFO DE CONOCIMIENTO del repo (2026-10-11).
 - [[core.replay.py]] — 1.473 líneas · REPETIR UNA DECISIÓN (docs/INFRA_OPERATIVA.md §5.6; paso 24 del plan).
 - [[core.ai.py]] — 1.265 líneas · cascada multi-proveedor de IA (Claude → Gemini → NVIDIA).
@@ -32,9 +32,10 @@ Variables de entorno: [[Índice de variables de entorno]].
 - [[core.instruments.py]] — 615 líneas · EMPRESA ≠ INSTRUMENTO (docs/BRECHAS_V2.md L3-13; ARQUITECTURA_V2 §3.2, §17.3, §20.1 #3).
 - [[core.countries.py]] — 451 líneas · UNA tabla de países: ISO-2 ↔ clave del catálogo ↔ nombre ES/EN ↔ región (lote 2026-10-14).
 - [[core.ledger_guard.py]] — 451 líneas · GUARDIA DE PROYECCIONES «sin decisión no hay cambio» (docs/INFRA_OPERATIVA.md §2.1; paso 22).
-- [[core.connectors.py]] — 429 líneas · 🧩 CONECTORES: Khipus usa tus apps (Gmail, Sheets, Slack, Notion, Calendar…) por UNA sola puerta, Composio (2026-11-26, pedido de Fabrizio: «algo que …
+- [[core.connectors.py]] — 434 líneas · 🧩 CONECTORES: Khipus usa tus apps (Gmail, Sheets, Slack, Notion, Calendar…) por UNA sola puerta, Composio (2026-11-26, pedido de Fabrizio: «algo que …
 - [[core.governance_api.py]] — 381 líneas · /api/governance/\* (docs/INFRA_OPERATIVA.md §5.1; paso 9). Nunca bajo /v1/\*.
 - [[core.ledger_ddl.py]] — 374 líneas · DDL idempotente de los registros que SOLO crecen (docs/INFRA_OPERATIVA.md §2.1, §4.3).
+- [[core.comms.py]] — 370 líneas · 📣 COMUNICADOS: Khipus como medio de comunicación con tus inversionistas (2026-12-04, pedido de Fabrizio: «a cada persona que pone dinero mandarle un …
 - [[core.ledger_api.py]] — 359 líneas · lectura del libro de decisiones: /api/ledger/\* (docs/INFRA_OPERATIVA.md §2.9; paso 6).
 - [[core.impls.py]] — 349 líneas · IMPLEMENTACIONES RETENIDAS (docs/INFRA_OPERATIVA.md §5.2 «Implementaciones retenidas»; paso 24).
 - [[core.ai_calls.py]] — 317 líneas · registro append-only de CADA pedido a la IA (docs/INFRA_OPERATIVA.md §2.6, paso 21; GV-11).
@@ -56,8 +57,9 @@ Variables de entorno: [[Índice de variables de entorno]].
 - [[core.http.py]] — 189 líneas · llamadas upstream saneadas y límite de tasa (compartidos entre server, ontology y matrix).
 - [[security_audit.py]] — 182 líneas · Khipu Finance (Fase 2H)
 - [[core.governance_shadow.py]] — 179 líneas · FORMAS PROPUESTAS EN SOMBRA junto a las vigentes (docs/INFRA_OPERATIVA.md §5.3; paso 25).
+- [[core.comms_api.py]] — 157 líneas · /api/comms/\* : la ventana 📣 Comunicados (engine/comms.js). Lógica en core/comms.py.
+- [[core.connectors_api.py]] — 148 líneas · /api/connectors/\* : la ventana 🧩 Conectores (engine/connectors.js) habla con esto.
 - [[engine.sync.js]] — 139 líneas · SINCRONIZACIÓN ENTRE DISPOSITIVOS (carteras, perfil, posiciones)
-- [[core.connectors_api.py]] — 134 líneas · /api/connectors/\* : la ventana 🧩 Conectores (engine/connectors.js) habla con esto.
 - [[core.prices_api.py]] — 125 líneas · /api/prices/\* y /api/instruments/\* (BRECHAS bloque 2: la memoria de los números). Nunca /v1/\*.
 - [[core.scheduler.py]] — 116 líneas · tareas periódicas del SERVIDOR (misión de reparación 2026-10-04, R5).
 - [[scripts.fetch_ledger_anchor.py]] — 98 líneas · baja el ANCLA DIARIA pública del libro de decisiones y la guarda fuera de la base (docs/INFRA_OPERATIVA.md §2.8, paso 7, decisión D7). La corre el …
@@ -74,20 +76,20 @@ Variables de entorno: [[Índice de variables de entorno]].
 
 | Dirección | Capa | Conexiones |
 |---|---|---|
-| la usa | [[Capa Ontología y grafo temporal]] | 52 |
-| usa a | [[Capa Ontología y grafo temporal]] | 43 |
+| la usa | [[Capa Ontología y grafo temporal]] | 53 |
+| usa a | [[Capa Ontología y grafo temporal]] | 46 |
 | la usa | [[Capa Cuantitativo (matrices, tensores, riesgo)]] | 35 |
 | la usa | [[Capa Dinero (carteras, trading, corretaje)]] | 35 |
-| la usa | [[Capa Chat y agentes]] | 33 |
+| la usa | [[Capa Chat y agentes]] | 34 |
 | la usa | [[Capa Investigación]] | 28 |
 | la usa | [[Capa MCP y API]] | 24 |
 | la usa | [[Capa Comité]] | 23 |
 | la usa | [[Capa Datos en vivo (cotizaciones, mundo, espacio, fundamentales)]] | 23 |
 | usa a | [[Capa Datos en vivo (cotizaciones, mundo, espacio, fundamentales)]] | 21 |
 | usa a | [[Capa Dinero (carteras, trading, corretaje)]] | 17 |
+| la usa | [[Capa Interfaz (Khipus OS)]] | 15 |
 | usa a | [[Capa Cuantitativo (matrices, tensores, riesgo)]] | 15 |
-| la usa | [[Capa Interfaz (Khipus OS)]] | 14 |
-| usa a | [[Capa Chat y agentes]] | 8 |
+| usa a | [[Capa Chat y agentes]] | 9 |
 | la usa | [[Capa Voz]] | 7 |
 | usa a | [[Capa Investigación]] | 7 |
 | usa a | [[Capa Comité]] | 6 |

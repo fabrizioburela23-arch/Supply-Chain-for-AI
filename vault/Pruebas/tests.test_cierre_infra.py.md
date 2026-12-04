@@ -3,14 +3,14 @@ tipo: "prueba"
 capa: "Pruebas"
 ruta: "tests/test_cierre_infra.py"
 lenguaje: "python"
-lineas: 322
+lineas: 328
 aliases: ["tests/test_cierre_infra.py"]
 tags: ["capa/pruebas", "tipo/prueba"]
 ---
 
 # tests/test_cierre_infra.py
 
-> Prueba · capa [[Capa Pruebas]] · 322 líneas · `tests/test_cierre_infra.py`
+> Prueba · capa [[Capa Pruebas]] · 328 líneas · `tests/test_cierre_infra.py`
 
 ## Qué prueba
 

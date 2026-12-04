@@ -6,7 +6,7 @@ tags: ["capa/infraestructura", "tipo/indice"]
 
 # Índice de variables de entorno
 
-171 variables. Solo nombres: los valores viven en Railway y nunca entran a la bóveda.
+173 variables. Solo nombres: los valores viven en Railway y nunca entran a la bóveda.
 
 | Variable | La leen | En CLAUDE.md |
 |---|---|---|
@@ -55,6 +55,8 @@ tags: ["capa/infraestructura", "tipo/indice"]
 | [[ENV COINGECKO_KEY]] | 3 | sí |
 | [[ENV COMMITTEE_MAX_CONCURRENT]] | 1 | sí |
 | [[ENV COMMITTEE_MAX_SEATS]] | 1 | sí |
+| [[ENV COMMS_AGENT]] | 1 | sí |
+| [[ENV COMMS_DAILY_MAX]] | 1 | sí |
 | [[ENV COMPOSIO_API_KEY]] | 1 | sí |
 | [[ENV COMPOSIO_BASE]] | 1 | sí |
 | [[ENV COMPOSIO_ENABLED]] | 1 | sí |
@@ -99,7 +101,7 @@ tags: ["capa/infraestructura", "tipo/indice"]
 | [[ENV KHIPU_ADMIN_SECRET]] | 2 | sí |
 | [[ENV KHIPU_MCP_TOKEN]] | 2 | sí |
 | [[ENV KHIPU_RECO_NET]] | 1 | sí |
-| [[ENV KHIPU_SCHEDULER]] | 4 | sí |
+| [[ENV KHIPU_SCHEDULER]] | 5 | sí |
 | [[ENV KHIPU_URL]] | 4 | sí |
 | [[ENV KH_GUARD_TRACE]] | 1 | sí |
 | [[ENV LIVE_DEADLINE_S]] | 1 | sí |

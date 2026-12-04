@@ -98,10 +98,24 @@ def confirm():
     try:
         if p['tool'] == C.REPORT_TOOL:            # el informe en PDF, adjunto, por SU Gmail
             res = C.send_report(uid, p)
+        elif p['tool'] == 'KHIPUS_SEND_LIST':     # 📣 comunicados: el informe a una lista (copia oculta)
+            from core import comms as _comms
+            from ontology.db import session_scope
+            with session_scope() as s:
+                lst = s.get(_comms.CommList, (p.get('arguments') or {}).get('list_id') or '')
+                if lst is None or lst.owner != uid:
+                    return jsonify({'error': 'esa lista ya no existe', 'code': 'not_found'}), 404
+                args = p.get('arguments') or {}
+                res = _comms.send_report_to_list(s, uid, lst, p.get('report') or {}, subject=args.get('subject'),
+                                                 note=args.get('note'), who='person')
         else:
             res = C.execute(uid, p['tool'], p['arguments'])
     except C.ConnectorError as e:
         return _err(e)
+    except Exception as e:  # noqa: BLE001 — p. ej. el tope diario de comunicados
+        if getattr(e, 'code', None):
+            return jsonify({'error': str(e), 'code': e.code}), getattr(e, 'status', 400)
+        raise
     return jsonify(dict(res, tool=p['tool'], app=p['app']))
 
 

@@ -24,11 +24,11 @@ INFORME DE ESCENARIO (2026-10-21, «que parezca un producto») Pinta la salida d
 
 _Nada interno._
 
-Se carga en [[app.html]] en la posición **98 de 108** (línea 3252), después de [[engine.desktop.js]] y antes de [[engine.cockpit.js]].
+Se carga en [[app.html]] en la posición **99 de 109** (línea 3253), después de [[engine.desktop.js]] y antes de [[engine.cockpit.js]].
 
 ## Lo usan
 
-- [[app.html]] — lo carga con `<script>` (posición 98)
+- [[app.html]] — lo carga con `<script>` (posición 99)
 - [[engine.app_coordinator.js]] — usa `KhipuSimReport`
 - [[engine.cockpit.js]] — usa `KhipuSimReport`
 

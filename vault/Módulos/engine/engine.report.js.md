@@ -26,7 +26,7 @@ tags: ["capa/interfaz", "tipo/modulo"]
 - [[engine.connectors.js]] — usa `KhipuConnectors`
 - [[engine.toast.js]] — usa `KhipuToast`
 
-Se carga en [[app.html]] en la posición **93 de 108** (línea 3247), después de [[engine.khipu_chat.js]] y antes de [[engine.uiprefs.js]].
+Se carga en [[app.html]] en la posición **93 de 109** (línea 3247), después de [[engine.khipu_chat.js]] y antes de [[engine.uiprefs.js]].
 
 ## Lo usan
 

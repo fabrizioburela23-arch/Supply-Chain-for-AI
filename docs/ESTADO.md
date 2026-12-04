@@ -12,6 +12,10 @@ estuvo conectado hasta su retiro el 2026-10-13, decisión #6).
 **Para ahorrar tokens: lee SOLO esta sección.** Todo lo de abajo es HISTORIAL (3.400+ líneas): no leerlo entero;
 buscar con grep el tema que toque (p. ej. `grep -n "LOTE L" docs/ESTADO.md`).
 
+**2026-12-04 — 📣 COMUNICADOS (listas + envío a lista + agente programado):** ver `docs/COMUNICADOS.md` («Hecho»).
+`core/comms.py` + `core/comms_api.py` + `engine/comms.js` + chat `send_to_list`; Bcc + pie de baja; consentimiento
+obligatorio; agente con PIN que NO envía si hay cifras sin verificar; tests/test_comms.py.
+
 **2026-11-29 — ✉️ INFORME EN PDF POR CORREO + plan de COMUNICADOS:**
 - `core/report_pdf.py` (reportlab, nueva dependencia en requirements/constraints): el PDF del MISMO sobre kblocks/1.
 - `core/connectors.py`: última respuesta por persona en memoria (2 h), `propose_report` (pendiente), `send_report`

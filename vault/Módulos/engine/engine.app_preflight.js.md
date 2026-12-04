@@ -26,11 +26,11 @@ Preflight debounce wiring
 - [[engine.app_main.js]] — usa `LINKS`, `MKT`, `NODE_BY_ID`, `computeNRS`, `jumpTo`, `switchTab`
 - [[nodes.nodes_seed.js]] — usa `NODES`
 
-Se carga en [[app.html]] en la posición **106 de 108** (línea 3563), después de [[engine.ticket.js]] y antes de [[engine.app_canvas.js]].
+Se carga en [[app.html]] en la posición **107 de 109** (línea 3564), después de [[engine.ticket.js]] y antes de [[engine.app_canvas.js]].
 
 ## Lo usan
 
-- [[app.html]] — lo carga con `<script>` (posición 106)
+- [[app.html]] — lo carga con `<script>` (posición 107)
 
 ## Endpoints que llama
 

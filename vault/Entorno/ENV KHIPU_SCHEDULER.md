@@ -12,6 +12,7 @@ tags: ["capa/infraestructura", "tipo/variable"]
 
 ## La leen
 
+- [[core.comms.py]]
 - [[core.scheduler.py]]
 - [[core.trading_agent.py]]
 - [[ontology.curation_loop.py]]

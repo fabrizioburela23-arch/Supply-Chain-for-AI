@@ -2,13 +2,13 @@
 tipo: "sesion"
 capa: "Documentación"
 fecha: "2026-10-03"
-ruta: "docs/ESTADO.md#L1720"
+ruta: "docs/ESTADO.md#L1724"
 tags: ["capa/documentacion", "tipo/sesion"]
 ---
 
 # SESIÓN 2026-10-03 (g) — SINCRONIZACIÓN ENTRE DISPOSITIVOS (sw v184)
 
-> Sesión de trabajo · `docs/ESTADO.md` línea 1720 (11 líneas) · [[Índice de sesiones]]
+> Sesión de trabajo · `docs/ESTADO.md` línea 1724 (11 líneas) · [[Índice de sesiones]]
 
 ## Resumen
 
