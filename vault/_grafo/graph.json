@@ -139,6 +139,7 @@
   {"id": "docs/COMUNICADOS.md", "label": "docs/COMUNICADOS.md", "layer": "docs", "lines": 36, "note": "Documentos/Doc COMUNICADOS", "path": "docs/COMUNICADOS.md", "type": "doc"},
   {"id": "docs/ESTADO.md", "label": "docs/ESTADO.md", "layer": "docs", "lines": 3696, "note": "Documentos/Doc ESTADO", "path": "docs/ESTADO.md", "type": "doc"},
   {"id": "docs/GRAPH_SCHEMA.md", "label": "docs/GRAPH_SCHEMA.md", "layer": "docs", "lines": 16, "note": "Documentos/Doc GRAPH_SCHEMA", "path": "docs/GRAPH_SCHEMA.md", "type": "doc"},
+  {"id": "docs/GUIA_INGENIERO.md", "label": "docs/GUIA_INGENIERO.md", "layer": "docs", "lines": 87, "note": "Documentos/Doc GUIA_INGENIERO", "path": "docs/GUIA_INGENIERO.md", "type": "doc"},
   {"id": "docs/INFRA_OPERATIVA.md", "label": "docs/INFRA_OPERATIVA.md", "layer": "docs", "lines": 1305, "note": "Documentos/Doc INFRA_OPERATIVA", "path": "docs/INFRA_OPERATIVA.md", "type": "doc"},
   {"id": "docs/INVERSION_TERCEROS.md", "label": "docs/INVERSION_TERCEROS.md", "layer": "docs", "lines": 334, "note": "Documentos/Doc INVERSION_TERCEROS", "path": "docs/INVERSION_TERCEROS.md", "type": "doc"},
   {"id": "docs/JEV.md", "label": "docs/JEV.md", "layer": "docs", "lines": 61, "note": "Documentos/Doc JEV", "path": "docs/JEV.md", "type": "doc"},

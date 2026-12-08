@@ -21,7 +21,7 @@ Lo calcula `scripts/build_vault.py` leyendo el código (sin IA). Sirve para enco
 | Líneas de código | 156.353 |
 | Archivos de datos del catálogo | 30 |
 | Archivos de prueba | 286 |
-| Documentos | 34 |
+| Documentos | 35 |
 | Rutas HTTP | 285 |
 | Grupos de API | 63 |
 | Herramientas MCP | 35 |

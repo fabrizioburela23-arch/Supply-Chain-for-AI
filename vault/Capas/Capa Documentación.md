@@ -1,7 +1,7 @@
 ---
 tipo: "capa"
 capa: "Documentación"
-archivos: 34
+archivos: 35
 tags: ["capa/documentacion", "tipo/capa"]
 ---
 
@@ -9,7 +9,7 @@ tags: ["capa/documentacion", "tipo/capa"]
 
 > Documentos del proyecto (CLAUDE.md, docs/\*.md) y las sesiones de trabajo de docs/ESTADO.md.
 
-**34 archivos · 15.074 líneas.** Volver al [[00 Mapa de Khipus]].
+**35 archivos · 15.161 líneas.** Volver al [[00 Mapa de Khipus]].
 
 Sesiones de trabajo: [[Índice de sesiones]].
 
@@ -37,6 +37,7 @@ Sesiones de trabajo: [[Índice de sesiones]].
 - [[Doc README]] — 123 líneas · Khipus Finance Intelligence 🌐 — \*\*Terminal financiera inteligente para la cadena de suministro de la IA\*\* — estilo Bloomberg sobre un grafo de …
 - [[Doc REVISION_INSTRUMENTOS]] — 115 líneas · Revisión de instrumentos — ¿qué precio usamos para cada empresa? — > GENERADO por `python scripts/build_instrument_review.py` desde el catálogo …
 - [[Doc AUDITORIA]] — 114 líneas · AUDITORÍA — Fase 0 (previo a la Ontología) — Inventario del repo tal como estaba antes de construir la capa de ontología. Generado leyendo el código …
+- [[Doc GUIA_INGENIERO]] — 87 líneas · Khipus Finance Intelligence — guía técnica para ingenieros — Resumen del stack, la arquitectura y las reglas para trabajar en el repo sin romper nada …
 - [[Doc KNOWLEDGE_BASE]] — 76 líneas · Khipus AI Finance Inteligence — Base de conocimiento — > Documento maestro del proyecto. Importable en Obsidian (arrastra este `.md` a tu vault > o …
 - [[Doc SETUP]] — 76 líneas · Khipus AI Finance Inteligence — Guía de configuración (Railway) — El \*\*código está completo y desplegado en `main`\*\*. Lo que queda es …
 - [[Doc ARQUITECTURA_CAPAS]] — 68 líneas · Arquitectura de 4 Capas — Khipus AI Finance Intelligence — Diseño de Fabrizio (2026-07-10), estructurado por latencia, costo y profundidad de …
