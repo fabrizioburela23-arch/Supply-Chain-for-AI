@@ -3,20 +3,20 @@ tipo: "prueba"
 capa: "Pruebas"
 ruta: "tests/test_news_facts.py"
 lenguaje: "python"
-lineas: 192
+lineas: 206
 aliases: ["tests/test_news_facts.py"]
 tags: ["capa/pruebas", "tipo/prueba"]
 ---
 
 # tests/test_news_facts.py
 
-> Prueba · capa [[Capa Pruebas]] · 192 líneas · `tests/test_news_facts.py`
+> Prueba · capa [[Capa Pruebas]] · 206 líneas · `tests/test_news_facts.py`
 
 ## Qué prueba
 
 la ontología se actualiza sola: noticias → hechos (Lector) → curador → ciclo automático.
 
-**11** funciones `test_…`.
+**12** funciones `test_…`.
 
 ## Cubre
 

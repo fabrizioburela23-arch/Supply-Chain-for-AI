@@ -3,14 +3,14 @@ tipo: "documento"
 capa: "Documentación"
 ruta: "docs/GUIA_INGENIERO.md"
 lenguaje: "markdown"
-lineas: 87
+lineas: 90
 aliases: ["docs/GUIA_INGENIERO.md"]
 tags: ["capa/documentacion", "tipo/documento"]
 ---
 
 # docs/GUIA_INGENIERO.md
 
-> Documento · capa [[Capa Documentación]] · 87 líneas · `docs/GUIA_INGENIERO.md`
+> Documento · capa [[Capa Documentación]] · 90 líneas · `docs/GUIA_INGENIERO.md`
 
 ## De qué trata
 
@@ -34,6 +34,7 @@ Khipus Finance Intelligence — guía técnica para ingenieros — Resumen del s
 - [[engine.khipu_chat.js]]
 - [[engine.oswindows.js]]
 - [[matrix.engine.py]]
+- [[ontology.news_facts.py]]
 - [[scripts.build_vault.py]]
 - [[server.py]]
 - [[sw.js]]

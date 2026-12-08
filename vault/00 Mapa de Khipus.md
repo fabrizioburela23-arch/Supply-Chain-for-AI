@@ -7,7 +7,7 @@ tags: ["tipo/inicio"]
 
 Bienvenido. Esta bóveda es un **mapa vivo del código de Khipus Finance AI**: cada archivo, ruta de la API, variable de entorno y sesión de trabajo es una nota, y los enlaces entre notas son las conexiones reales del código. La genera `scripts/build_vault.py` sin IA, leyendo el repositorio.
 
-**272 archivos de código (156.353 líneas) · 285 rutas HTTP · 35 herramientas MCP · 173 variables de entorno · 113 sesiones de trabajo.**
+**272 archivos de código (156.365 líneas) · 285 rutas HTTP · 35 herramientas MCP · 173 variables de entorno · 113 sesiones de trabajo.**
 
 Empieza por [[02 Cómo usar esta bóveda]] y mira las cosas sueltas en [[01 Reporte del grafo]].
 
@@ -27,7 +27,7 @@ Empieza por [[02 Cómo usar esta bóveda]] y mira las cosas sueltas en [[01 Repo
 | [[Capa Chat y agentes]] | 16 | 11.980 | El cerebro conversacional de Khipu, los agentes con su rol, el portero Jev y el lenguaje de comandos. |
 | [[Capa Investigación]] | 21 | 5.454 | El enjambre de agentes que investiga: conclusiones (claims) con evidencia citada, cola de trabajos, salud. |
 | [[Capa Comité]] | 8 | 6.964 | El comité de inversión: puestos, debate, convicción, tamaño, track record y comité de cartera. |
-| [[Capa Ontología y grafo temporal]] | 39 | 19.516 | La fuente de verdad del grafo: eventos bitemporales en Postgres, acciones auditadas, reconciliación y el tiempo en el mapa. |
+| [[Capa Ontología y grafo temporal]] | 39 | 19.528 | La fuente de verdad del grafo: eventos bitemporales en Postgres, acciones auditadas, reconciliación y el tiempo en el mapa. |
 | [[Capa Cuantitativo (matrices, tensores, riesgo)]] | 24 | 10.597 | Matemática del sistema: matrices y propagación de shocks, tensores, VaR, griegas, escenarios y simulaciones. |
 | [[Capa Datos en vivo (cotizaciones, mundo, espacio, fundamentales)]] | 27 | 14.971 | Todo lo que llega de afuera en vivo: precios, fundamentales, World Monitor, Space Monitor, noticias y el Dossier. |
 | [[Capa Dinero (carteras, trading, corretaje)]] | 17 | 11.627 | Carteras, órdenes y corretaje multi-cliente con Alpaca. Regla de oro: toda orden pasa por preview → confirmación humana. |
@@ -35,8 +35,8 @@ Empieza por [[02 Cómo usar esta bóveda]] y mira las cosas sueltas en [[01 Repo
 | [[Capa Voz]] | 4 | 5.092 | Khipu por voz: ElevenLabs (servidor y navegador) y el orbe. |
 | [[Capa Infraestructura]] | 56 | 29.532 | La base: server.py, IA en cascada y su gasto, PIN, HTTP saneado, reloj del servidor, service worker, sincronización. |
 | [[Capa Datos del catálogo]] | 38 | 68.734 | El catálogo curado de empresas y vínculos (nodes/\*.js), el snapshot data/grafo_v0.json y sus generadores. |
-| [[Capa Pruebas]] | 286 | 73.175 | Las pruebas automáticas (pytest) que vigilan cada parte. |
-| [[Capa Documentación]] | 35 | 15.161 | Documentos del proyecto (CLAUDE.md, docs/\*.md) y las sesiones de trabajo de docs/ESTADO.md. |
+| [[Capa Pruebas]] | 286 | 73.189 | Las pruebas automáticas (pytest) que vigilan cada parte. |
+| [[Capa Documentación]] | 35 | 15.165 | Documentos del proyecto (CLAUDE.md, docs/\*.md) y las sesiones de trabajo de docs/ESTADO.md. |
 | [[Capa Otros]] | 4 | 972 | Archivos que la tabla de capas todavía no clasifica (se reportan para asignarles capa). |
 
 ## Índices

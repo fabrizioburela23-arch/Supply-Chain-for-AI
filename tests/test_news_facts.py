@@ -190,3 +190,17 @@ def test_cycle_incorporates_press_fact_and_leaves_weak_one(db, monkeypatch):
     with session_scope() as s:
         out2 = A.auto_cycle(s)
     assert out2['agents'][nf.NAME]['proposals'] == 0, out2
+
+
+def test_reader_starts_with_isolated_companies(db, monkeypatch):
+    """2026-12-08: 624 empresas sin conexiones nunca se leían (el lector solo miraba las más conectadas)."""
+    from ontology.db import session_scope
+    from ontology.service import apply_event
+    monkeypatch.setattr(nf, '_SEEN', {})
+    with session_scope() as s:
+        apply_event(s, 'ObjectCreated', {'label': 'Suelta SA', 'type': 'Company'}, valid_from='2000-01-01',
+                    source='test', actor='pytest', object_id='suelta')
+    with session_scope() as s:
+        ids = [c.id for c in nf.pick_companies(s, n=3)]
+    assert ids[0] in ('suelta', 'tsmc') and 'suelta' in ids
+    assert 'nvidia' in ids or 'amd' in ids          # y una de las conectadas

@@ -3,8 +3,8 @@ agente de noticias vaya dotando de nuevos hechos y otro agente los incorpore, si
 
 Dos agentes, una cadena:
 
-  1. 📰 LECTOR DE HECHOS (`LectorHechos`, agente 'lector_hechos'): toma pocas empresas por vuelta (las más conectadas
-     que no leyó en las últimas `HOURS_BETWEEN` horas), trae sus titulares REALES (Finnhub con resumen + GDELT, vía
+  1. 📰 LECTOR DE HECHOS (`LectorHechos`, agente 'lector_hechos'): toma pocas empresas por vuelta (sobre todo las MENOS
+     conectadas —las sueltas primero— y una de las más conectadas, que no leyó en las últimas `HOURS_BETWEEN` horas), trae sus titulares REALES (Finnhub con resumen + GDELT, vía
      core/news_feed) y le pide al modelo PEQUEÑO que los convierta en HECHOS de un vocabulario cerrado:
         supplier / customer / partner / investor  → un VÍNCULO nuevo en el grafo
         ipo / deal / guidance / key_person / regulatory / disruption / litigation → una NOTA con su fuente
@@ -144,18 +144,30 @@ def confidence(kind, trust, n_outlets):
 
 # ── 1. observar: qué empresas leer ───────────────────────────────────────────
 def pick_companies(session, n=PER_CYCLE):
-    rows = session.execute(
-        select(LinkRecord.source_id, sqlfunc.count(LinkRecord.id))
-        .where(LinkRecord.valid_to.is_(None)).group_by(LinkRecord.source_id)
-        .order_by(sqlfunc.count(LinkRecord.id).desc()).limit(200)).all()
-    ids = [r[0] for r in rows]
+    """Qué empresas leer en esta vuelta. 2026-12-08: de 3.314 empresas en producción, 624 no tenían NINGUNA
+    conexión y el lector solo miraba las más conectadas (nunca llegaba a ellas). Ahora, en cada vuelta, la mayoría
+    sale de las MENOS conectadas (las sueltas primero) y el resto de las más conectadas."""
+    from sqlalchemy import union_all
+    ends = union_all(select(LinkRecord.source_id.label('oid')).where(LinkRecord.valid_to.is_(None)),
+                     select(LinkRecord.target_id.label('oid')).where(LinkRecord.valid_to.is_(None))).subquery()
+    deg = dict(session.execute(select(ends.c.oid, sqlfunc.count()).group_by(ends.c.oid)).all())
+    comps = session.execute(select(ObjectRecord.id, ObjectRecord.properties)
+                            .where(ObjectRecord.type == 'Company')).all()
+    ids = [i for i, props in comps if not (props or {}).get('retired')]
     now = time.time()
     fresh = [i for i in ids if now - _SEEN.get(i, 0) > HOURS_BETWEEN * 3600]
     if not fresh:
         return []
-    objs = session.scalars(select(ObjectRecord).where(ObjectRecord.id.in_(fresh[:n * 4]))).all()
-    by = {o.id: o for o in objs if not (o.properties or {}).get('retired')}
-    return [by[i] for i in fresh if i in by][:n]
+    fresh.sort(key=lambda i: (deg.get(i, 0), i))
+    n_low = max(1, n - 1) if n > 1 else 1
+    chosen = fresh[:n_low]
+    for i in sorted(fresh, key=lambda i: -deg.get(i, 0)):
+        if len(chosen) >= n:
+            break
+        if i not in chosen:
+            chosen.append(i)
+    by = {o.id: o for o in session.scalars(select(ObjectRecord).where(ObjectRecord.id.in_(chosen))).all()}
+    return [by[i] for i in chosen if i in by]
 
 
 def fetch_news(company, days=NEWS_DAYS, getter=None):

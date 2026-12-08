@@ -42,7 +42,10 @@ docs/               Diseño y estado; vault/ = bóveda Obsidian GENERADA (python
 
 ## 3. Arquitectura en 6 ideas
 
-1. **El grafo es la base**: unas 1.300 empresas y 2.500 relaciones con una sola dirección («A le provee a B»). Postgres es la única base: no hay base de grafos ni vectorial aparte.
+1. **El grafo es la base**: en producción (dic-2026) hay **3.314 empresas y 7.055 conexiones** entre ellas. De esas conexiones, 4.424 son de cadena de suministro (provee, fabrica, nube, licencia, dueño de…) y el resto son alianzas e inversiones. Todas tienen una sola dirección («A le provee a B»). Postgres es la única base: no hay base de grafos ni vectorial aparte.
+   - Ojo: `nodes/*.js` y `data/grafo_v0.json` son solo la **semilla** (937 empresas y 2.510 relaciones). El resto entró a la base por el importador (📥) y los agentes.
+   - 624 empresas aún no tienen conexiones. El «Lector de hechos» (`ontology/news_facts.py`) las prioriza.
+   - Conteo en vivo: `GET /api/ontology/graph`.
 2. **Todo cambio deja una decisión**: el libro de decisiones (`core/decisions.py`) es append-only y encadenado por hashes. Si el libro no está disponible, la escritura responde 503.
 3. **Un solo kernel** (`matrix/engine.py`) para choques y riesgo. El navegador no calcula: lee `/api/hot/*`.
 4. **El chat** (`core/khipu_chat.py`) es un agente con herramientas y un router de modelos (pequeño, mediano o frontera). Las cifras pasan por el «guardián de cifras» (`core/numbers.py`), que marca cualquier número que no salga de los datos.

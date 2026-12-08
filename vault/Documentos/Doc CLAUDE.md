@@ -3,18 +3,18 @@ tipo: "documento"
 capa: "Documentación"
 ruta: "CLAUDE.md"
 lenguaje: "markdown"
-lineas: 524
+lineas: 525
 aliases: ["CLAUDE.md"]
 tags: ["capa/documentacion", "tipo/documento"]
 ---
 
 # CLAUDE.md
 
-> Documento · capa [[Capa Documentación]] · 524 líneas · `CLAUDE.md`
+> Documento · capa [[Capa Documentación]] · 525 líneas · `CLAUDE.md`
 
 ## De qué trata
 
-Khipus Finance Intelligence — CLAUDE.md — Terminal financiero (estilo Bloomberg + ontología estilo Palantir) para la cadena de suministro de IA + capas macro. 937 nodos en el catálogo (la base de producción tiene 1.294 objetos), 2.510 relaciones (dirección ÚNICA: source PROVEE a target; 9 tipos de relación; 13 macro-sectores en SECTORS9 — expansión multicapa 2026-08-02: energía, materiales, macro_credito, inmobiliario, logistica). ~70 Factores sistémicos LATENTES (severity 1.0) con `severity_crisis` en props — se disparan como what-if …
+Khipus Finance Intelligence — CLAUDE.md — Terminal financiero (estilo Bloomberg + ontología estilo Palantir) para la cadena de suministro de IA + capas macro. 937 nodos en el catálogo (SEMILLA; la base de PRODUCCIÓN, dic-2026: 3.314 empresas y 7.055 conexiones entre ellas —4.424 de cadena—, 624 empresas aún sin conexiones; contar en vivo con GET /api/ontology/graph), 2.510 relaciones (dirección ÚNICA: source PROVEE a target; 9 tipos de relación; 13 macro-sectores en SECTORS9 — expansión multicapa 2026-08-02: energía, materiales, …
 
 ## Menciona
 

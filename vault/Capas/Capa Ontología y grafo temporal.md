@@ -9,7 +9,7 @@ tags: ["capa/ontologia", "tipo/capa"]
 
 > La fuente de verdad del grafo: eventos bitemporales en Postgres, acciones auditadas, reconciliación y el tiempo en el mapa.
 
-**39 archivos · 19.516 líneas.** Volver al [[00 Mapa de Khipus]].
+**39 archivos · 19.528 líneas.** Volver al [[00 Mapa de Khipus]].
 
 ## Archivos
 
@@ -28,7 +28,7 @@ tags: ["capa/ontologia", "tipo/capa"]
 - [[engine.maptime.js]] — 525 líneas · EL TIEMPO DENTRO DEL MAPA PRINCIPAL (2026-09-25) Fabrizio: "el grafo temporal y el normal deberían ser uno; el temporal no da mucho por sí solo". …
 - [[scripts.migrate_v0_to_ontology.py]] — 503 líneas · Fase 1: migra data/grafo_v0.json (el snapshot congelado en Fase 0) a la ontología (Postgres, tabla events + vistas materializadas objects/links).
 - [[ontology.bitemporal.py]] — 356 líneas · G(t, κ): el grafo vigente en la fecha t TAL COMO SE CONOCÍA en κ (INFRA_OPERATIVA §5.5).
-- [[ontology.news_facts.py]] — 340 líneas · LA ONTOLOGÍA SE ACTUALIZA SOLA desde las noticias (2026-11-21, pedido de Fabrizio: «que el agente de noticias vaya dotando de nuevos hechos y otro …
+- [[ontology.news_facts.py]] — 352 líneas · LA ONTOLOGÍA SE ACTUALIZA SOLA desde las noticias (2026-11-21, pedido de Fabrizio: «que el agente de noticias vaya dotando de nuevos hechos y otro …
 - [[ontology.timeline.py]] — 334 líneas · Phase 1 · M5: la línea de tiempo de una entidad.
 - [[ontology.vocabulary.py]] — 315 líneas · REGISTRO ÚNICO del vocabulario del grafo.
 - [[scripts.import_companies.py]] — 311 líneas · terminal del importador de fichas khipus.company/1 (EXPANSION_5K E2.4).
