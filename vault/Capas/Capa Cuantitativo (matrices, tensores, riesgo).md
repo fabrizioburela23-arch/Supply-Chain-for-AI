@@ -52,7 +52,7 @@ tags: ["capa/cuantitativo", "tipo/capa"]
 | la usa | [[Capa Chat y agentes]] | 9 |
 | la usa | [[Capa MCP y API]] | 8 |
 | la usa | [[Capa Dinero (carteras, trading, corretaje)]] | 5 |
-| la usa | [[Capa Ontología y grafo temporal]] | 4 |
+| la usa | [[Capa Ontología y grafo temporal]] | 5 |
 | la usa | [[Capa Comité]] | 3 |
 | la usa | [[Capa Voz]] | 3 |
 | la usa | [[Capa Datos en vivo (cotizaciones, mundo, espacio, fundamentales)]] | 2 |

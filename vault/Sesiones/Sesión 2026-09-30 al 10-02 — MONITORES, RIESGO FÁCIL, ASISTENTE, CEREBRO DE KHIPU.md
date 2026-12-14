@@ -2,13 +2,13 @@
 tipo: "sesion"
 capa: "Documentación"
 fecha: "2026-09-30"
-ruta: "docs/ESTADO.md#L1910"
+ruta: "docs/ESTADO.md#L1917"
 tags: ["capa/documentacion", "tipo/sesion"]
 ---
 
 # SESIÓN 2026-09-30 — MONITORES, RIESGO FÁCIL, ASISTENTE, CEREBRO DE KHIPU (sw v174)
 
-> Sesión de trabajo · `docs/ESTADO.md` línea 1910 (30 líneas) · [[Índice de sesiones]]
+> Sesión de trabajo · `docs/ESTADO.md` línea 1917 (30 líneas) · [[Índice de sesiones]]
 
 ## Resumen
 

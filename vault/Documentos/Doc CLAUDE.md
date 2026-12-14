@@ -3,14 +3,14 @@ tipo: "documento"
 capa: "Documentación"
 ruta: "CLAUDE.md"
 lenguaje: "markdown"
-lineas: 525
+lineas: 526
 aliases: ["CLAUDE.md"]
 tags: ["capa/documentacion", "tipo/documento"]
 ---
 
 # CLAUDE.md
 
-> Documento · capa [[Capa Documentación]] · 525 líneas · `CLAUDE.md`
+> Documento · capa [[Capa Documentación]] · 526 líneas · `CLAUDE.md`
 
 ## De qué trata
 
@@ -110,6 +110,7 @@ Khipus Finance Intelligence — CLAUDE.md — Terminal financiero (estilo Bloomb
 - [[ontology.bitemporal.py]]
 - [[ontology.curation_loop.py]]
 - [[ontology.db.py]]
+- [[ontology.link_isolated.py]]
 - [[ontology.news_facts.py]]
 - [[ontology.provenance.py]]
 - [[ontology.service.py]]

@@ -374,6 +374,7 @@ GOV_RELEASE (vacío = el vigente de la base), <ARTEFACTO>=<semver> p. ej. KERNEL
 KHIPU_GATES (on; 'off' = emergencia: apaga las puertas SHACL en sombra)
 ONTOLOGY_AUTO (on), ONTOLOGY_AUTO_MIN (20)  ← latido del SERVIDOR para el ciclo de agentes de la ontología (ontology/curation_loop.py; antes solo corría con la app abierta)
 ONTOLOGY_NEWS_FACTS (on), ONTOLOGY_NEWS_DAILY (60)  ← Lector de hechos: noticias → vínculos/notas con fuente; el curador filtra y el ciclo aplica lo seguro (ontology/news_facts.py)
+ONTOLOGY_LINK_ISOLATED (on), ONTOLOGY_LINK_ISOLATED_BATCH (25)  ← lote para las empresas SUELTAS: el latido les propone proveedores/clientes por parecido (tensor, sin IA), como 'proposed' con confianza 0 — lo confirma una persona (ontology/link_isolated.py; progreso: GET /api/ontology/isolated)
 COMPOSIO_API_KEY (alias COMPOSIO_KEY; sin ella los 🧩 Conectores quedan apagados), COMPOSIO_ENABLED (on), COMPOSIO_BASE (https://backend.composio.dev/api/v3.1)  ← 🧩 Conectores: las apps de cada persona por Composio (core/connectors.py; escribir SIEMPRE con clic + PIN)
 COMMS_AGENT (on), COMMS_DAILY_MAX (200)  ← 📣 Comunicados: agente de envíos programados a tus listas (core/comms.py; hilo propio, nunca core/scheduler) y tope diario de destinatarios por dueño
 GENUI (off; shadow = arma, mide y guarda en el libro SIN enviar; on = envía `ui` solo a quien manda context.genui=1)  ← chat con interfaz generativa (core/genui, docs/CHAT_UI_GENERATIVA.md)

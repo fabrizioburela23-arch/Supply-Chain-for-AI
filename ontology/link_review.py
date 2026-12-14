@@ -24,6 +24,8 @@ REASON_TEXT = {
     'not_verified': ('sin verificar', 'not verified'),
     'holding_unverified': ('participación sin fuente que la confirme', 'holding without a confirming source'),
     'status_disputed': ('la relación está en disputa', 'the relationship is disputed'),
+    'structural_guess': ('sugerido por parecido con empresas similares (empresa sin conexiones) — confirma solo si lo sabes',
+                         'suggested by similarity to comparable companies (company had no links) — confirm only if you know it'),
 }
 
 

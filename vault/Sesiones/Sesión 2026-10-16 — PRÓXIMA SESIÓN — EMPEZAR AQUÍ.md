@@ -8,11 +8,11 @@ tags: ["capa/documentacion", "tipo/sesion"]
 
 # ▶ PRÓXIMA SESIÓN — EMPEZAR AQUÍ (2026-10-16)
 
-> Sesión de trabajo · `docs/ESTADO.md` línea 10 (239 líneas) · [[Índice de sesiones]]
+> Sesión de trabajo · `docs/ESTADO.md` línea 10 (246 líneas) · [[Índice de sesiones]]
 
 ## Resumen
 
-\*\*Para ahorrar tokens: lee SOLO esta sección.\*\* Todo lo de abajo es HISTORIAL (3.400+ líneas): no leerlo entero; buscar con grep el tema que toque (p. ej. `grep -n "LOTE L" docs/ESTADO.md`). \*\*2026-12-04 — 📣 COMUNICADOS (listas + envío a lista + agente programado):\*\* ver `docs/COMUNICADOS.md` («Hecho»). `core/comms.py` + `core/comms_api.py` + `engine/comms.js` + chat `send_to_list`; Bcc + pie de baja; consentimiento
+\*\*Para ahorrar tokens: lee SOLO esta sección.\*\* Todo lo de abajo es HISTORIAL (3.400+ líneas): no leerlo entero; buscar con grep el tema que toque (p. ej. `grep -n "LOTE L" docs/ESTADO.md`). \*\*2026-12-14 — 🔗 LOTE PARA LAS 624 EMPRESAS SUELTAS:\*\* `ontology/link_isolated.py`. El latido del servidor (curation_loop) toma 25 empresas sin vínculos por vuelta (ONTOLOGY_LINK_ISOLATED_BATCH) y les propone ≤2 proveedores +
 
 ## Archivos que menciona
 
@@ -48,6 +48,7 @@ tags: ["capa/documentacion", "tipo/sesion"]
 - [[ontology.agents.py]]
 - [[ontology.api.py]]
 - [[ontology.curation_loop.py]]
+- [[ontology.link_isolated.py]]
 - [[ontology.link_review.py]]
 - [[ontology.news_facts.py]]
 - [[research.committee.py]]
@@ -65,6 +66,6 @@ tags: ["capa/documentacion", "tipo/sesion"]
 
 ## Variables que menciona
 
-[[ENV AGENT_RESUME_PAPER]], [[ENV AI_MODEL_FAST]], [[ENV AI_ROUTER]], [[ENV COMPOSIO_API_KEY]], [[ENV DATABASE_URL]], [[ENV KHIPU_SCHEDULER]], [[ENV ONTOLOGY_AUTO_MIN]], [[ENV TAVILY_KEY]]
+[[ENV AGENT_RESUME_PAPER]], [[ENV AI_MODEL_FAST]], [[ENV AI_ROUTER]], [[ENV COMPOSIO_API_KEY]], [[ENV DATABASE_URL]], [[ENV KHIPU_SCHEDULER]], [[ENV ONTOLOGY_AUTO_MIN]], [[ENV ONTOLOGY_LINK_ISOLATED_BATCH]], [[ENV TAVILY_KEY]]
 
 ← más antigua: [[Sesión 2026-10-15 — b — REVISIÓN DE UN SOLO LUGAR - NADA SE PIERDE ENTRE DISPOSITIVOS]]

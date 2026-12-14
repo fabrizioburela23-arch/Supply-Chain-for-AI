@@ -1,7 +1,7 @@
 ---
 tipo: "capa"
 capa: "Ontología y grafo temporal"
-archivos: 39
+archivos: 40
 tags: ["capa/ontologia", "tipo/capa"]
 ---
 
@@ -9,12 +9,12 @@ tags: ["capa/ontologia", "tipo/capa"]
 
 > La fuente de verdad del grafo: eventos bitemporales en Postgres, acciones auditadas, reconciliación y el tiempo en el mapa.
 
-**39 archivos · 19.528 líneas.** Volver al [[00 Mapa de Khipus]].
+**40 archivos · 19.734 líneas.** Volver al [[00 Mapa de Khipus]].
 
 ## Archivos
 
 - [[ontology.company_import.py]] — 2.699 líneas · importador de fichas khipus.company/1 (docs/expansion/EXPANSION_5K.md, bloque E2).
-- [[ontology.api.py]] — 2.007 líneas · API REST de la ontología: /api/ontology/\*
+- [[ontology.api.py]] — 2.017 líneas · API REST de la ontología: /api/ontology/\*
 - [[engine.temporal-graph.js]] — 1.466 líneas · Grafo de Conocimiento Temporal (Khipus AI Finance) Reemplaza la vista 3D. Cada hecho tiene ventana de validez (valid_from → valid_until). Un timeline …
 - [[ontology.agents.py]] — 1.045 líneas · Fase 3: agentes que observan la ontología y PROPONEN Acciones. Nada se ejecuta sin aprobación humana (salvo lo que el usuario marque como …
 - [[ontology.actions.py]] — 906 líneas · Fase 2 del roadmap: Acciones, el ADN de "escritura auditada" de Palantir. El usuario deja de solo mirar: registra tesis, anotaciones, correcciones y …
@@ -43,11 +43,12 @@ tags: ["capa/ontologia", "tipo/capa"]
 - [[ontology.checkpoints.py]] — 212 líneas · PUNTOS DE CONTROL del grafo (docs/INFRA_OPERATIVA.md §5.5; paso 26).
 - [[ontology.ingest_news.py]] — 205 líneas · Phase 1 · M4: las noticias entran al grafo.
 - [[ontology.models.py]] — 201 líneas · esquema SQLAlchemy de la ontología.
+- [[ontology.link_isolated.py]] — 192 líneas · LOTE PARA LAS EMPRESAS SUELTAS (2026-12-14, pedido de Fabrizio: «arma el lote para las 624 empresas sueltas»).
 - [[ontology.history_models.py]] — 125 líneas · LA MEMORIA DE LOS NÚMEROS (docs/BRECHAS_V2.md bloque 2: L3-01, L2-12, L3-14, L3-13).
-- [[ontology.link_review.py]] — 112 líneas · COLA DE REVISIÓN de vínculos PROPUESTOS (2026-10-21, tras importar los lotes 2-4).
+- [[ontology.link_review.py]] — 114 líneas · COLA DE REVISIÓN de vínculos PROPUESTOS (2026-10-21, tras importar los lotes 2-4).
 - [[scripts.reconcile_v0_to_ontology.py]] — 104 líneas · G3: reconciliar el catálogo (data/grafo_v0.json) con la ontología en Postgres SIN borrar nada.
 - [[ontology.import_models.py]] — 94 líneas · tablas del importador de fichas khipus.company/1 (E2.3), APPEND-ONLY.
-- [[ontology.curation_loop.py]] — 72 líneas · el LATIDO del servidor para que la ontología se mantenga sola (2026-11-21).
+- [[ontology.curation_loop.py]] — 74 líneas · el LATIDO del servidor para que la ontología se mantenga sola (2026-11-21).
 - [[ontology.governance_models.py]] — 62 líneas · REGISTRO DE GOBERNANZA (docs/INFRA_OPERATIVA.md §5.1; paso 9 del plan).
 - [[scripts.link_origins.js]] — 56 líneas · ¿de qué arreglo del catálogo viene cada vínculo? (BRECHAS_V2 L3-11 / PROP-14, bloque 5: revisión de la escala de pesos.)
 - [[ontology.sqltypes.py]] — 33 líneas · tipos SQL compartidos por los modelos del libro y de gobernanza (módulo HOJA: no importa ningún modelo; lo importan ontology/ledger_models.py y …
@@ -57,7 +58,7 @@ tags: ["capa/ontologia", "tipo/capa"]
 
 | Dirección | Capa | Conexiones |
 |---|---|---|
-| usa a | [[Capa Infraestructura]] | 53 |
+| usa a | [[Capa Infraestructura]] | 54 |
 | la usa | [[Capa Infraestructura]] | 46 |
 | usa a | [[Capa Datos del catálogo]] | 34 |
 | la usa | [[Capa Investigación]] | 15 |
@@ -69,9 +70,9 @@ tags: ["capa/ontologia", "tipo/capa"]
 | la usa | [[Capa Datos en vivo (cotizaciones, mundo, espacio, fundamentales)]] | 9 |
 | la usa | [[Capa Dinero (carteras, trading, corretaje)]] | 8 |
 | la usa | [[Capa Comité]] | 6 |
+| usa a | [[Capa Cuantitativo (matrices, tensores, riesgo)]] | 5 |
 | usa a | [[Capa Datos en vivo (cotizaciones, mundo, espacio, fundamentales)]] | 5 |
 | la usa | [[Capa Otros]] | 4 |
-| usa a | [[Capa Cuantitativo (matrices, tensores, riesgo)]] | 4 |
 | usa a | [[Capa Investigación]] | 4 |
 | usa a | [[Capa Dinero (carteras, trading, corretaje)]] | 2 |
 | la usa | [[Capa Voz]] | 1 |

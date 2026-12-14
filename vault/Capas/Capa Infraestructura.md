@@ -76,7 +76,7 @@ Variables de entorno: [[Índice de variables de entorno]].
 
 | Dirección | Capa | Conexiones |
 |---|---|---|
-| la usa | [[Capa Ontología y grafo temporal]] | 53 |
+| la usa | [[Capa Ontología y grafo temporal]] | 54 |
 | usa a | [[Capa Ontología y grafo temporal]] | 46 |
 | la usa | [[Capa Cuantitativo (matrices, tensores, riesgo)]] | 35 |
 | la usa | [[Capa Dinero (carteras, trading, corretaje)]] | 35 |

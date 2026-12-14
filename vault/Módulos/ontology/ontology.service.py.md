@@ -60,7 +60,7 @@ lógica de negocio de la ontología.
 - [[scripts.migrate_v0_to_ontology.py]] — lo importa
 - herramienta MCP `get_ontology_object` → [[API herramientas MCP]]
 
-_Además lo importan 50 pruebas (lista abajo)._
+_Además lo importan 51 pruebas (lista abajo)._
 
 ## Pruebas que lo cubren
 
@@ -85,6 +85,7 @@ _Además lo importan 50 pruebas (lista abajo)._
 - [[tests.test_ledger_callsites_committee.py]]
 - [[tests.test_ledger_chain.py]]
 - [[tests.test_ledger_core.py]]
+- [[tests.test_link_isolated.py]]
 - [[tests.test_lotej_review_fixes.py]]
 - [[tests.test_lotek_fixer.py]]
 - [[tests.test_maptime_asof.py]]

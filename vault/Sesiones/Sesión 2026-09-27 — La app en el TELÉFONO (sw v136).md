@@ -2,13 +2,13 @@
 tipo: "sesion"
 capa: "Documentación"
 fecha: "2026-09-27"
-ruta: "docs/ESTADO.md#L2288"
+ruta: "docs/ESTADO.md#L2295"
 tags: ["capa/documentacion", "tipo/sesion"]
 ---
 
 # SESIÓN 2026-09-27 — La app en el TELÉFONO (sw v136)
 
-> Sesión de trabajo · `docs/ESTADO.md` línea 2288 (23 líneas) · [[Índice de sesiones]]
+> Sesión de trabajo · `docs/ESTADO.md` línea 2295 (23 líneas) · [[Índice de sesiones]]
 
 ## Resumen
 

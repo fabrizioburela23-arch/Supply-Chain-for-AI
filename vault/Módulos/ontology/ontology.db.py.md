@@ -83,6 +83,7 @@ conexión a Postgres (fuente única de verdad de la ontología).
 - [[ontology.company_import.py]] — lo importa
 - [[ontology.curation_loop.py]] — lo importa
 - [[ontology.import_models.py]] — lo importa
+- [[ontology.link_isolated.py]] — lo importa
 - [[ontology.reconcile.py]] — lo importa
 - [[research.api.py]] — lo importa
 - [[research.auto_events.py]] — lo importa
@@ -115,7 +116,7 @@ conexión a Postgres (fuente única de verdad de la ontología).
 - herramienta MCP `run_research` → [[API herramientas MCP]]
 - herramienta MCP `submit_order` → [[API herramientas MCP]]
 
-_Además lo importan 105 pruebas (lista abajo)._
+_Además lo importan 106 pruebas (lista abajo)._
 
 ## Variables de entorno que lee (solo nombres)
 
@@ -180,6 +181,7 @@ _Además lo importan 105 pruebas (lista abajo)._
 - [[tests.test_ledger_guard.py]]
 - [[tests.test_ledger_privacy.py]]
 - [[tests.test_ledger_review_fixes.py]]
+- [[tests.test_link_isolated.py]]
 - [[tests.test_link_review.py]]
 - [[tests.test_live_universe_db.py]]
 - [[tests.test_lotej_review_fixes.py]]

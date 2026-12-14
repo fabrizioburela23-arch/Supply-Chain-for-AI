@@ -1,13 +1,13 @@
 ---
 tipo: "api"
 capa: "Ontología y grafo temporal"
-rutas: 42
+rutas: 43
 tags: ["capa/ontologia", "tipo/api"]
 ---
 
 # API ontology
 
-> 42 rutas · definidas en [[ontology.api.py]] · prefijo `/api/ontology`
+> 43 rutas · definidas en [[ontology.api.py]] · prefijo `/api/ontology`
 
 Cómo seguir el camino: **pantalla (JS) → ruta → módulo que responde**.
 
@@ -41,6 +41,7 @@ Cómo seguir el camino: **pantalla (JS) → ruta → módulo que responde**.
 | `POST` | `/api/ontology/import/rollback` | `import_rollback` | [[ontology.api.py]] | [[engine.importer.js]], [[scripts.import_companies.py]], 4 pruebas |
 | `GET` | `/api/ontology/import/runs` | `import_runs` | [[ontology.api.py]] | [[engine.importer.js]], [[scripts.import_companies.py]], 3 pruebas |
 | `POST` | `/api/ontology/ingest/news` | `ingest_news` | [[ontology.api.py]] | [[engine.app_main.js]], [[engine.temporal-graph.js]], 4 pruebas |
+| `GET` | `/api/ontology/isolated` | `isolated_status` | [[ontology.api.py]] | 1 prueba |
 | `GET` | `/api/ontology/links/review` | `links_review` | [[ontology.api.py]] | [[engine.importer.js]], 1 prueba |
 | `GET` | `/api/ontology/objects` | `objects_list` | [[ontology.api.py]] | [[engine.fincard.js]], 1 prueba |
 | `GET` | `/api/ontology/objects/<object_id>` | `objects_get` | [[ontology.api.py]] | [[engine.fincard.js]], [[engine.temporal-graph.js]], 1 prueba |

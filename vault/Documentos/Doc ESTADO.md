@@ -3,14 +3,14 @@ tipo: "documento"
 capa: "Documentación"
 ruta: "docs/ESTADO.md"
 lenguaje: "markdown"
-lineas: 3696
+lineas: 3703
 aliases: ["docs/ESTADO.md"]
 tags: ["capa/documentacion", "tipo/documento"]
 ---
 
 # docs/ESTADO.md
 
-> Documento · capa [[Capa Documentación]] · 3.696 líneas · `docs/ESTADO.md`
+> Documento · capa [[Capa Documentación]] · 3.703 líneas · `docs/ESTADO.md`
 
 ## De qué trata
 

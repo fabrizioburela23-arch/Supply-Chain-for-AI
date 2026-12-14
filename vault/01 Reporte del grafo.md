@@ -17,24 +17,24 @@ Lo calcula `scripts/build_vault.py` leyendo el código (sin IA). Sirve para enco
 
 | Qué | Cuántos |
 |---|---|
-| Archivos de código (Python, JS, HTML) | 272 |
-| Líneas de código | 156.365 |
+| Archivos de código (Python, JS, HTML) | 273 |
+| Líneas de código | 156.571 |
 | Archivos de datos del catálogo | 30 |
-| Archivos de prueba | 286 |
+| Archivos de prueba | 287 |
 | Documentos | 35 |
-| Rutas HTTP | 285 |
+| Rutas HTTP | 286 |
 | Grupos de API | 63 |
 | Herramientas MCP | 35 |
-| Variables de entorno | 173 |
+| Variables de entorno | 175 |
 | Sesiones de trabajo | 113 |
-| Aristas `calls_endpoint` | 811 |
-| Aristas `defines_endpoint` | 320 |
-| Aristas `imports` | 2.520 |
+| Aristas `calls_endpoint` | 812 |
+| Aristas `defines_endpoint` | 321 |
+| Aristas `imports` | 2.533 |
 | Aristas `loads_script` | 101 |
-| Aristas `mentions_in_session` | 641 |
-| Aristas `reads_env` | 245 |
+| Aristas `mentions_in_session` | 643 |
+| Aristas `reads_env` | 247 |
 | Aristas `references_file` | 72 |
-| Aristas `tested_by` | 1.968 |
+| Aristas `tested_by` | 1.976 |
 | Aristas `uses_global` | 491 |
 
 ## Nodos "dios" (más conectados)
@@ -46,7 +46,7 @@ Conexiones de código entre archivos (importa, usa globales, carga, nombra, llam
 | [[app.html]] | 133 | 31 | 102 | [[Capa Interfaz (Khipus OS)]] |
 | [[engine.app_main.js]] | 118 | 71 | 47 | [[Capa Interfaz (Khipus OS)]] |
 | [[server.py]] | 104 | 31 | 73 | [[Capa Infraestructura]] |
-| [[ontology.db.py]] | 65 | 54 | 11 | [[Capa Ontología y grafo temporal]] |
+| [[ontology.db.py]] | 66 | 55 | 11 | [[Capa Ontología y grafo temporal]] |
 | [[engine.cockpit.js]] | 55 | 15 | 40 | [[Capa Interfaz (Khipus OS)]] |
 | [[nodes.nodes_seed.js]] | 44 | 43 | 1 | [[Capa Datos del catálogo]] |
 | [[core.http.py]] | 42 | 40 | 2 | [[Capa Infraestructura]] |
@@ -54,11 +54,11 @@ Conexiones de código entre archivos (importa, usa globales, carga, nombra, llam
 | [[core.governance.py]] | 41 | 36 | 5 | [[Capa Infraestructura]] |
 | [[core.khipu_chat.py]] | 40 | 8 | 32 | [[Capa Chat y agentes]] |
 | [[core.decisions.py]] | 38 | 31 | 7 | [[Capa Infraestructura]] |
-| [[ontology.api.py]] | 37 | 12 | 25 | [[Capa Ontología y grafo temporal]] |
+| [[ontology.api.py]] | 38 | 12 | 26 | [[Capa Ontología y grafo temporal]] |
 | [[mcp_server.tools.py]] | 36 | 7 | 29 | [[Capa MCP y API]] |
 | [[engine.app_coordinator.js]] | 35 | 16 | 19 | [[Capa Interfaz (Khipus OS)]] |
-| [[ontology.models.py]] | 34 | 30 | 4 | [[Capa Ontología y grafo temporal]] |
-| [[core.identity.py]] | 33 | 31 | 2 | [[Capa Infraestructura]] |
+| [[ontology.models.py]] | 35 | 31 | 4 | [[Capa Ontología y grafo temporal]] |
+| [[core.identity.py]] | 34 | 32 | 2 | [[Capa Infraestructura]] |
 | [[engine.resolve.js]] | 33 | 21 | 12 | [[Capa Chat y agentes]] |
 | [[engine.toast.js]] | 33 | 30 | 3 | [[Capa Interfaz (Khipus OS)]] |
 | [[engine.khipu_chat.js]] | 32 | 7 | 25 | [[Capa Chat y agentes]] |
@@ -143,7 +143,7 @@ Posible código muerto: ni la pantalla, ni el servidor, ni las pruebas, ni los s
 | `GET` | `/api/trade/diag` | `trade_diag` | [[server.py]] |
 | `GET` | `/api/vocabulary/unknown` | `api_vocabulary_unknown` | [[server.py]] |
 
-**Solo las llaman las pruebas** (36): `GET /api/ai/debug`, `GET /api/brokerage/audit`, `GET /api/diag/recent`, `GET /api/governance/active`, `GET /api/governance/attribution`, `GET /api/instruments/review`, `GET /api/khipu/a2ui/catalog.json`, `GET /api/khipu/tools`, `GET /api/ledger/chain`, `POST /api/ledger/chain_ack`, `GET /api/ledger/decision/<decision_id>`, `GET /api/ledger/decisions`, `GET /api/ledger/status`, `GET /api/ledger/verify`, `GET /api/market/providers`, `GET /api/market/quote/<path:symbol>`, `GET /api/matrix/metrics`, `GET /api/matrix/parity`, `GET /api/ontology/agents/brief`, `POST /api/ontology/bulk/import`, `POST /api/ontology/events`, `GET /api/ontology/events/<event_id>`, `GET /api/ontology/search`, `GET /api/ontology/sources`, `POST /api/ops/check`, `GET /api/ops/last_check`, `GET /api/tensor/eval`, `GET /api/tensor/rank`, `GET /api/tensor/status`, `POST /api/tensor/suggest`, `GET /api/vocabulary`, `POST /api/voice/adopt`, `GET /api/voice/agent-diag`, `POST /api/voice/agent-tune`, `GET,POST /api/voice/sync-agent`, `GET /api/voice/voices`
+**Solo las llaman las pruebas** (37): `GET /api/ai/debug`, `GET /api/brokerage/audit`, `GET /api/diag/recent`, `GET /api/governance/active`, `GET /api/governance/attribution`, `GET /api/instruments/review`, `GET /api/khipu/a2ui/catalog.json`, `GET /api/khipu/tools`, `GET /api/ledger/chain`, `POST /api/ledger/chain_ack`, `GET /api/ledger/decision/<decision_id>`, `GET /api/ledger/decisions`, `GET /api/ledger/status`, `GET /api/ledger/verify`, `GET /api/market/providers`, `GET /api/market/quote/<path:symbol>`, `GET /api/matrix/metrics`, `GET /api/matrix/parity`, `GET /api/ontology/agents/brief`, `POST /api/ontology/bulk/import`, `POST /api/ontology/events`, `GET /api/ontology/events/<event_id>`, `GET /api/ontology/isolated`, `GET /api/ontology/search`, `GET /api/ontology/sources`, `POST /api/ops/check`, `GET /api/ops/last_check`, `GET /api/tensor/eval`, `GET /api/tensor/rank`, `GET /api/tensor/status`, `POST /api/tensor/suggest`, `GET /api/vocabulary`, `POST /api/voice/adopt`, `GET /api/voice/agent-diag`, `POST /api/voice/agent-tune`, `GET,POST /api/voice/sync-agent`, `GET /api/voice/voices`
 
 ## Llamadas a rutas que no existen (14)
 

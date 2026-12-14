@@ -49,6 +49,7 @@ ONTOLOGÍA NIVEL 2: el grafo como TENSORES, con números útiles para invertir.
 - [[mcp_server.ops.py]] — lo importa
 - [[mcp_server.tools.py]] — lo importa
 - [[ontology.actions.py]] — lo importa
+- [[ontology.link_isolated.py]] — lo importa
 - [[research.agent_skills.py]] — lo importa
 - [[scripts.bench_scale.py]] — lo importa
 - herramienta MCP `find_similar_entities` → [[API herramientas MCP]]

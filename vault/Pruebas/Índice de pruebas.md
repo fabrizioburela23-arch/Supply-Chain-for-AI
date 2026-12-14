@@ -6,7 +6,7 @@ tags: ["capa/pruebas", "tipo/indice"]
 
 # Índice de pruebas
 
-286 archivos de prueba. Correr todo: `python -m pytest tests/ -q`.
+287 archivos de prueba. Correr todo: `python -m pytest tests/ -q`.
 
 | Prueba | Funciones test_ | Módulos que cubre |
 |---|---|---|
@@ -158,6 +158,7 @@ tags: ["capa/pruebas", "tipo/indice"]
 | [[tests.test_ledger_guard.py]] | 14 | 11 |
 | [[tests.test_ledger_privacy.py]] | 7 | 9 |
 | [[tests.test_ledger_review_fixes.py]] | 8 | 15 |
+| [[tests.test_link_isolated.py]] | 7 | 8 |
 | [[tests.test_link_review.py]] | 4 | 5 |
 | [[tests.test_links_to_ficha.py]] | 4 | 2 |
 | [[tests.test_live_caps.py]] | 5 | 4 |

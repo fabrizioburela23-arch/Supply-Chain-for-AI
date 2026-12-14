@@ -55,6 +55,7 @@ esquema SQLAlchemy de la ontología.
 - [[ontology.import_models.py]] — lo importa
 - [[ontology.ingest_news.py]] — lo importa
 - [[ontology.ledger_models.py]] — lo importa
+- [[ontology.link_isolated.py]] — lo importa
 - [[ontology.link_review.py]] — lo importa
 - [[ontology.news_facts.py]] — lo importa
 - [[ontology.provenance.py]] — lo importa
@@ -69,7 +70,7 @@ esquema SQLAlchemy de la ontología.
 - herramienta MCP `get_company` → [[API herramientas MCP]]
 - herramienta MCP `get_ontology_object` → [[API herramientas MCP]]
 
-_Además lo importan 78 pruebas (lista abajo)._
+_Además lo importan 79 pruebas (lista abajo)._
 
 ## Pruebas que lo cubren
 
@@ -109,6 +110,7 @@ _Además lo importan 78 pruebas (lista abajo)._
 - [[tests.test_ledger_guard.py]]
 - [[tests.test_ledger_privacy.py]]
 - [[tests.test_ledger_review_fixes.py]]
+- [[tests.test_link_isolated.py]]
 - [[tests.test_live_universe_db.py]]
 - [[tests.test_lotej_review_fixes.py]]
 - [[tests.test_lotek_fixer.py]]

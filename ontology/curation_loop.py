@@ -40,6 +40,8 @@ def beat():
             return False
         from ontology.api import _try_start_cycle
         started = _try_start_cycle(False)
+        from ontology import link_isolated       # 2026-12-14: lote para las empresas sueltas (sin IA, solo cálculo)
+        link_isolated.tick()
         _STARTED['beats'] += 1
         _STARTED['last'] = time.time()
         return started

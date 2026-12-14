@@ -6,7 +6,7 @@ tags: ["capa/infraestructura", "tipo/indice"]
 
 # Índice de variables de entorno
 
-173 variables. Solo nombres: los valores viven en Railway y nunca entran a la bóveda.
+175 variables. Solo nombres: los valores viven en Railway y nunca entran a la bóveda.
 
 | Variable | La leen | En CLAUDE.md |
 |---|---|---|
@@ -131,6 +131,8 @@ tags: ["capa/infraestructura", "tipo/indice"]
 | [[ENV NVIDIA_MODEL]] | 1 | sí |
 | [[ENV ONTOLOGY_AUTO]] | 1 | sí |
 | [[ENV ONTOLOGY_AUTO_MIN]] | 1 | sí |
+| [[ENV ONTOLOGY_LINK_ISOLATED]] | 1 | sí |
+| [[ENV ONTOLOGY_LINK_ISOLATED_BATCH]] | 1 | sí |
 | [[ENV ONTOLOGY_NEWS_DAILY]] | 1 | sí |
 | [[ENV ONTOLOGY_NEWS_FACTS]] | 1 | sí |
 | [[ENV OPENAI_KEY]] | 1 | sí |

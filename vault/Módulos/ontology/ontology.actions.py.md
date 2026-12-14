@@ -74,6 +74,7 @@ Fase 2 del roadmap: Acciones, el ADN de "escritura auditada" de Palantir. El usu
 
 - [[ontology.agents.py]] — lo importa
 - [[ontology.api.py]] — lo importa
+- [[ontology.link_isolated.py]] — lo importa
 - [[ontology.reconcile.py]] — lo importa
 
 _Además lo importan 27 pruebas (lista abajo)._

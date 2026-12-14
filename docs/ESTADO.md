@@ -12,6 +12,13 @@ estuvo conectado hasta su retiro el 2026-10-13, decisión #6).
 **Para ahorrar tokens: lee SOLO esta sección.** Todo lo de abajo es HISTORIAL (3.400+ líneas): no leerlo entero;
 buscar con grep el tema que toque (p. ej. `grep -n "LOTE L" docs/ESTADO.md`).
 
+**2026-12-14 — 🔗 LOTE PARA LAS 624 EMPRESAS SUELTAS:** `ontology/link_isolated.py`. El latido del servidor
+(curation_loop) toma 25 empresas sin vínculos por vuelta (ONTOLOGY_LINK_ISOLATED_BATCH) y les propone ≤2 proveedores +
+≤2 clientes por parecido (tensor `suggest_links(new=…)`, puntaje ≥ 0,15, sin IA). Entran como `proposed`, confianza 0,
+`lote: 'sueltas'`, motivo `structural_guess` → cola 🩺 → 📥 Importar → «Vínculos por revisar». Cada una = 1 decisión
+(system:lote_sueltas). Nunca repite un par que existió (rechazar es definitivo). Progreso: GET /api/ontology/isolated.
+Medido en el catálogo: ~4 de cada 10 sugerencias coinciden con un vínculo real → SIEMPRE revisión humana.
+
 **2026-12-04 — 📣 COMUNICADOS (listas + envío a lista + agente programado):** ver `docs/COMUNICADOS.md` («Hecho»).
 `core/comms.py` + `core/comms_api.py` + `engine/comms.js` + chat `send_to_list`; Bcc + pie de baja; consentimiento
 obligatorio; agente con PIN que NO envía si hay cifras sin verificar; tests/test_comms.py.

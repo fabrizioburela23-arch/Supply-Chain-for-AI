@@ -154,6 +154,16 @@ def _event_to_dict(e):
                           'source': e.source, 'actor': e.actor}, e.valid_from)
 
 
+@ontology_bp.route('/isolated')
+@_require_db
+def isolated_status():
+    """Lote para las empresas SUELTAS (ontology/link_isolated.py): cuántas siguen sin conexiones y cuántos vínculos
+    propuso / confirmó / rechazó. Solo lectura."""
+    from ontology import link_isolated
+    with session_scope() as s:
+        return jsonify(link_isolated.status(s))
+
+
 @ontology_bp.route('/status')
 def status():
     if not ontology_available():
