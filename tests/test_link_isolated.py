@@ -62,6 +62,11 @@ def db(monkeypatch):
                     source='test', actor='pytest', object_id='tsmc', target_id='nvidia')
         apply_event(s, 'LinkCreated', {'rel_type': 'supply', 'properties': {}}, valid_from='2000-01-01',
                     source='test', actor='pytest', object_id='asml', target_id='amd')
+        # una noticia que habla de 'suelta': NO la conecta con otra empresa (así estaban las 624 en producción)
+        apply_event(s, 'ObjectCreated', {'label': 'Nota de prensa', 'type': 'News'}, valid_from='2000-01-01',
+                    source='test', actor='pytest', object_id='news_1')
+        apply_event(s, 'LinkCreated', {'rel_type': 'about', 'properties': {}}, valid_from='2000-01-01',
+                    source='test', actor='pytest', object_id='news_1', target_id='suelta')
     yield engine
     Base.metadata.drop_all(engine)
 

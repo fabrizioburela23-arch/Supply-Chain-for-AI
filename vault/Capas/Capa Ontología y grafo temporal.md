@@ -9,7 +9,7 @@ tags: ["capa/ontologia", "tipo/capa"]
 
 > La fuente de verdad del grafo: eventos bitemporales en Postgres, acciones auditadas, reconciliación y el tiempo en el mapa.
 
-**40 archivos · 19.734 líneas.** Volver al [[00 Mapa de Khipus]].
+**40 archivos · 19.739 líneas.** Volver al [[00 Mapa de Khipus]].
 
 ## Archivos
 
@@ -43,7 +43,7 @@ tags: ["capa/ontologia", "tipo/capa"]
 - [[ontology.checkpoints.py]] — 212 líneas · PUNTOS DE CONTROL del grafo (docs/INFRA_OPERATIVA.md §5.5; paso 26).
 - [[ontology.ingest_news.py]] — 205 líneas · Phase 1 · M4: las noticias entran al grafo.
 - [[ontology.models.py]] — 201 líneas · esquema SQLAlchemy de la ontología.
-- [[ontology.link_isolated.py]] — 192 líneas · LOTE PARA LAS EMPRESAS SUELTAS (2026-12-14, pedido de Fabrizio: «arma el lote para las 624 empresas sueltas»).
+- [[ontology.link_isolated.py]] — 197 líneas · LOTE PARA LAS EMPRESAS SUELTAS (2026-12-14, pedido de Fabrizio: «arma el lote para las 624 empresas sueltas»).
 - [[ontology.history_models.py]] — 125 líneas · LA MEMORIA DE LOS NÚMEROS (docs/BRECHAS_V2.md bloque 2: L3-01, L2-12, L3-14, L3-13).
 - [[ontology.link_review.py]] — 114 líneas · COLA DE REVISIÓN de vínculos PROPUESTOS (2026-10-21, tras importar los lotes 2-4).
 - [[scripts.reconcile_v0_to_ontology.py]] — 104 líneas · G3: reconciliar el catálogo (data/grafo_v0.json) con la ontología en Postgres SIN borrar nada.

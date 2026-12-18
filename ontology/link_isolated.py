@@ -24,7 +24,7 @@ import os
 import threading
 import time
 
-from sqlalchemy import select, union_all, func as sqlfunc
+from sqlalchemy import select, func as sqlfunc
 
 from ontology.models import ObjectRecord, LinkRecord
 
@@ -53,13 +53,18 @@ def batch_size():
 
 
 def isolated_ids(session):
-    """Empresas vigentes (no retiradas) sin NINGÚN vínculo vigente, en orden estable por id."""
-    ends = union_all(select(LinkRecord.source_id.label('oid')).where(LinkRecord.valid_to.is_(None)),
-                     select(LinkRecord.target_id.label('oid')).where(LinkRecord.valid_to.is_(None))).subquery()
-    linked = {r[0] for r in session.execute(select(ends.c.oid).group_by(ends.c.oid)).all()}
-    comps = session.execute(select(ObjectRecord.id, ObjectRecord.properties)
-                            .where(ObjectRecord.type == 'Company')).all()
-    return sorted(i for i, props in comps if i not in linked and not (props or {}).get('retired'))
+    """Empresas vigentes (no retiradas) sin NINGÚN vínculo vigente con OTRA EMPRESA, en orden estable por id.
+    Los vínculos a noticias, fuentes o factores (about/affects…) no cuentan: en producción (dic-2026) TODAS las 624
+    sueltas tenían alguno de esos, y con la regla anterior («ningún vínculo») el lote no encontraba ninguna."""
+    comps = dict(session.execute(select(ObjectRecord.id, ObjectRecord.properties)
+                                 .where(ObjectRecord.type == 'Company')).all())
+    linked = set()
+    for a, b in session.execute(select(LinkRecord.source_id, LinkRecord.target_id)
+                                .where(LinkRecord.valid_to.is_(None))).all():
+        if a in comps and b in comps and a != b:
+            linked.add(a)
+            linked.add(b)
+    return sorted(i for i, props in comps.items() if i not in linked and not (props or {}).get('retired'))
 
 
 def _profile(obj):

@@ -3,14 +3,14 @@ tipo: "prueba"
 capa: "Pruebas"
 ruta: "tests/test_link_isolated.py"
 lenguaje: "python"
-lineas: 141
+lineas: 146
 aliases: ["tests/test_link_isolated.py"]
 tags: ["capa/pruebas", "tipo/prueba"]
 ---
 
 # tests/test_link_isolated.py
 
-> Prueba · capa [[Capa Pruebas]] · 141 líneas · `tests/test_link_isolated.py`
+> Prueba · capa [[Capa Pruebas]] · 146 líneas · `tests/test_link_isolated.py`
 
 ## Qué prueba
 

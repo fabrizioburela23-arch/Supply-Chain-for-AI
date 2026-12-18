@@ -3,14 +3,14 @@ tipo: "modulo"
 capa: "Ontología y grafo temporal"
 ruta: "ontology/link_isolated.py"
 lenguaje: "python"
-lineas: 192
+lineas: 197
 aliases: ["ontology/link_isolated.py"]
 tags: ["capa/ontologia", "tipo/modulo"]
 ---
 
 # ontology/link_isolated.py
 
-> Módulo · capa [[Capa Ontología y grafo temporal]] · 192 líneas · `ontology/link_isolated.py`
+> Módulo · capa [[Capa Ontología y grafo temporal]] · 197 líneas · `ontology/link_isolated.py`
 
 ## Para qué sirve
 
@@ -20,11 +20,11 @@ LOTE PARA LAS EMPRESAS SUELTAS (2026-12-14, pedido de Fabrizio: «arma el lote p
 
 - `enabled()` _(línea 44)_
 - `batch_size()` _(línea 48)_
-- `isolated_ids(session)` — Empresas vigentes (no retiradas) sin NINGÚN vínculo vigente, en orden estable por id. _(línea 55)_
-- `propose_for(session, obj, suggest=…, per_side=…, min_score=…, dry_run=…)` — Propone hasta per_side proveedores + per_side clientes para UNA empresa suelta. Devuelve la lista. _(línea 82)_
-- `run(session, limit=…, suggest=…, dry_run=…, now=…)` — Una vuelta del lote: toma hasta `limit` empresas sueltas (saltando las que no tuvieron sugerencias hace poco) y les propone vínculos. Cada … _(línea 117)_
-- `tick()` — La vuelta que da el latido del servidor. Nunca lanza. _(línea 154)_
-- `status(session=…)` — Progreso, de solo lectura: cuántas siguen sueltas y cuántos vínculos propuso el lote (y cuántos ya revisó una persona) — contados en la … _(línea 171)_
+- `isolated_ids(session)` — Empresas vigentes (no retiradas) sin NINGÚN vínculo vigente con OTRA EMPRESA, en orden estable por id. Los vínculos a noticias, fuentes o … _(línea 55)_
+- `propose_for(session, obj, suggest=…, per_side=…, min_score=…, dry_run=…)` — Propone hasta per_side proveedores + per_side clientes para UNA empresa suelta. Devuelve la lista. _(línea 87)_
+- `run(session, limit=…, suggest=…, dry_run=…, now=…)` — Una vuelta del lote: toma hasta `limit` empresas sueltas (saltando las que no tuvieron sugerencias hace poco) y les propone vínculos. Cada … _(línea 122)_
+- `tick()` — La vuelta que da el latido del servidor. Nunca lanza. _(línea 159)_
+- `status(session=…)` — Progreso, de solo lectura: cuántas siguen sueltas y cuántos vínculos propuso el lote (y cuántos ya revisó una persona) — contados en la … _(línea 176)_
 
 **Internas** (empiezan con `_`): `_profile`, `_pair_ever`, `_suggest`
 
